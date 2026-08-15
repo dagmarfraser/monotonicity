@@ -17,10 +17,12 @@ function segments = findMonotonicSegments(x, y, options)
 %     single yes/no the way classical nonparametric monotonicity tests do
 %     (Hall & Heckman 2000; Bowman, Jones & Gijbels 1998; Ghosal, Sen &
 %     van der Vaart 2000).
-%   - Uses REAL noise information (either genuine repeated-measures
-%     replicates, or a pre-computed per-point noise estimate), not a
-%     synthetic bootstrap null those same classical tests have to
-%     construct because they assume only one noisy curve is available.
+%   - Uses noise information ESTIMATED FROM REPEATED DRAWS (either
+%     genuine repeated-measures replicates, or Monte Carlo-style repeat
+%     draws from an assumed noise model -- this function doesn't care
+%     which), not a synthetic bootstrap null those same classical tests
+%     have to manufacture from a single curve's own residuals because
+%     they assume only one noisy realisation is available.
 %
 % SYNTAX:
 %   segments = findMonotonicSegments(x, y, 'SigmaY', sigmaVec)
@@ -45,10 +47,14 @@ function segments = findMonotonicSegments(x, y, options)
 %                       takes precedence (a caller-supplied estimate is
 %                       assumed more considered than an auto-computed
 %                       one).
-%   YReplicates     -- N_REPS x N, real repeated-measures/replicate y
-%                       values at each x point. If supplied without
-%                       SigmaY, SigmaY is computed internally as
-%                       std(YReplicates, 0, 1, 'omitnan').
+%   YReplicates     -- N_REPS x N, repeated y values at each x point --
+%                       genuine repeated-measures data, or repeat draws
+%                       from an assumed noise model (e.g. Monte Carlo),
+%                       whichever the caller has; this function only
+%                       needs the across-draw spread, not their
+%                       provenance. If supplied without SigmaY, SigmaY is
+%                       computed internally as std(YReplicates, 0, 1,
+%                       'omitnan').
 %   SlopeTol        -- scalar, flat detection threshold on the smoothed
 %                       curve's finite-difference slope. Default 0.05.
 %                       (This is NOT noise-calibrated -- noise-calibrated

@@ -16,11 +16,15 @@ First release. One function, delivered from `PowerLawSimulationPreReg`:
 New in this extraction, not present in the source function:
 
 - **`YReplicates` convenience input.** The source function required a
-  pre-computed per-point noise estimate (`SigmaY`). Many callers will
-  have genuine repeated-measures replicate data instead -- added an
-  alternative input that computes `SigmaY` internally
-  (`std(replicates, 0, 1, 'omitnan')`), exposed as a public convenience
-  rather than left for every caller to reimplement.
+  pre-computed per-point noise estimate (`SigmaY`). The source project's
+  own actual use case was Monte Carlo simulation draws (repeated runs of
+  the same generative pipeline under different random noise seeds), not
+  genuine repeated-measures data -- but the underlying need (a noise
+  estimate from repeated draws, however obtained) generalises directly
+  to real repeated-measures callers too. Added an alternative input that
+  computes `SigmaY` internally (`std(replicates, 0, 1, 'omitnan')`) from
+  whichever kind of repeated draws the caller actually has -- exposed as
+  a public convenience rather than left for every caller to reimplement.
 - **Grid-invariant, range-relative default widths.** The source
   function's `smoothWidth`/`minSegWidth` defaults were a fixed absolute
   number (0.0625) tuned to the originating project's own domain

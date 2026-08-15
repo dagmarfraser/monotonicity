@@ -24,9 +24,10 @@
 % as a genuine reversal versus measurement noise. Two ways to provide it:
 
 %%
-% *Option 1: real repeated-measures replicates.* If you have genuine
-% repeated draws at each x point, pass them directly and the noise
-% estimate is computed for you.
+% *Option 1: repeated draws at each point.* Whether these are genuine
+% repeated measurements or repeat draws from an assumed noise model (a
+% Monte Carlo simulation, say) makes no difference here -- pass them
+% directly and the noise estimate is computed from their spread.
 
 x = linspace(0, 10, 40);
 trueFn = @(xx) sin(xx);

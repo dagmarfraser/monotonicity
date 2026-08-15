@@ -23,9 +23,11 @@ the first question -- Hall & Heckman (2000), Bowman/Jones/Gijbels
 (1998), Ghosal/Sen/van der Vaart (2000) -- but every one of them
 synthesises a bootstrap null distribution, because they all assume only
 ONE noisy realisation of the curve is available. `monotonicity` answers
-the second, different question, and does so using REAL noise information
-(genuine repeated-measures replicates, or a caller-supplied per-point
-noise estimate) rather than a synthetic null -- checked directly against
+the second, different question, and does so by estimating noise directly
+from repeated draws (genuine repeated-measures replicates, or repeat
+draws from an assumed noise model -- it doesn't care which, only the
+across-draw spread) rather than manufacturing a null from a single
+curve's own residuals -- checked directly against
 the literature, MATLAB File Exchange, CRAN, and PyPI before building
 this (nothing found doing the same job; full review in
 `doc/WhyValidatedAgainstR.m`).
@@ -52,8 +54,9 @@ for a structural reason unrelated to any specific formula error (see
 `doc/WhyValidatedAgainstR.m` for the full account, kept as an honest
 record rather than smoothed over).
 
-Accepts either genuine repeated-measures replicates (`YReplicates`,
-noise estimated internally as the across-replicate SD) or a
+Accepts either repeated draws at each point (`YReplicates` -- genuine
+repeated-measures data or repeat draws from an assumed noise model,
+noise estimated internally as the across-draw SD) or a
 caller-supplied per-point noise estimate (`SigmaY`) directly. Width
 parameters (`SmoothWidth`, `MinSegWidth`) default to a value computed
 from the curve's own x-range, not a fixed absolute number -- adapts

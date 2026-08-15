@@ -12,9 +12,10 @@
 % Suppose a measured quantity rises with some driving variable up to a
 % point, then falls -- a shape common enough in practice (dose-response
 % curves, many calibration curves, anything with an optimum). We have
-% real repeated measurements at each point (not just one noisy curve),
-% and want to know: where, precisely, is this curve safely treatable as
-% monotonic?
+% repeated measurements at each point (not just one noisy curve --
+% genuine repeats or Monte Carlo draws work identically here, only the
+% across-draw spread matters), and want to know: where, precisely, is
+% this curve safely treatable as monotonic?
 
 rng(7);
 x = linspace(0, 20, 60);

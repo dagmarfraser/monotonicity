@@ -29,8 +29,11 @@
 % MATLAB File Exchange, CRAN, and PyPI before building this toolbox:
 % nothing found that (a) finds LOCAL segments of a curve that isn't
 % globally monotonic, rather than testing global monotonicity as a
-% single yes/no, or (b) uses genuine repeated-measures replicate data
-% directly instead of a synthesised null. A real, currently-maintained R
+% single yes/no, or (b) estimates noise directly from repeated draws
+% (genuine repeated-measures data, or repeat draws from an assumed
+% noise model -- the mechanism doesn't care which) instead of
+% manufacturing a null from a single curve's own residuals. A real,
+% currently-maintained R
 % implementation of Hall & Heckman does exist --
 % |MonotonicityTest| (Huynh & Parast, CRAN, published 2025-11-06) -- and
 % is what this toolbox is cross-validated against below. Nothing
