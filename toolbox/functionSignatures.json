@@ -1,0 +1,22 @@
+{
+    "_schemaVersion": "1.0.0",
+
+    "findMonotonicSegments":
+    {
+        "inputs":
+        [
+            {"name":"x", "kind":"required", "type":["numeric", "row"]},
+            {"name":"y", "kind":"required", "type":["numeric", "row"]},
+            {"name":"SigmaY", "kind":"namevalue", "type":["numeric", "row"]},
+            {"name":"YReplicates", "kind":"namevalue", "type":["numeric", "2d"]},
+            {"name":"SlopeTol", "kind":"namevalue", "type":["numeric", "scalar"]},
+            {"name":"SmoothWidth", "kind":"namevalue", "type":["numeric", "scalar"]},
+            {"name":"MinSegWidth", "kind":"namevalue", "type":["numeric", "scalar"]},
+            {"name":"TrimToleranceK", "kind":"namevalue", "type":["numeric", "scalar"]}
+        ],
+        "outputs":
+        [
+            {"name":"segments", "type":["struct", "scalar"]}
+        ]
+    }
+}

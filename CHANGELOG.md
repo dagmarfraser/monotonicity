@@ -1,0 +1,89 @@
+# Changelog
+
+`monotonicity` follows semantic versioning.
+
+## v1.0.0 -- 2026-08-15
+
+First release. One function, delivered from `PowerLawSimulationPreReg`:
+
+- `findMonotonicSegments.m` -- generalised from `findBothBranches_v008.m`,
+  the validated end-state of a real investigation into simulation
+  grid-density sensitivity in a local-monotonicity gate (Findings
+  #149-160 in the source project's own reference). Same algorithm,
+  verified via a 108-point direct behavioural diff against the source
+  function (zero disagreements) -- only the interface is new.
+
+New in this extraction, not present in the source function:
+
+- **`YReplicates` convenience input.** The source function required a
+  pre-computed per-point noise estimate (`SigmaY`). Many callers will
+  have genuine repeated-measures replicate data instead -- added an
+  alternative input that computes `SigmaY` internally
+  (`std(replicates, 0, 1, 'omitnan')`), exposed as a public convenience
+  rather than left for every caller to reimplement.
+- **Grid-invariant, range-relative default widths.** The source
+  function's `smoothWidth`/`minSegWidth` defaults were a fixed absolute
+  number (0.0625) tuned to the originating project's own domain
+  (beta_gen in [0, 0.75]) -- meaningless as a default for an arbitrary
+  caller's own x-scale. Replaced with a default computed from the
+  actual input's own x-range at call-time (`range(x)/12`, chosen so it
+  reproduces the original 0.0625 exactly at the originating project's
+  own domain).
+  **A real design bug caught during this exact genericisation, not
+  shipped:** the first attempt tied the default to grid SPACING rather
+  than RANGE (`2 * median grid spacing`). Spacing changes when the same
+  domain is resampled at a different number of points, so this would
+  have silently reintroduced the exact grid-density-dependence the
+  source algorithm's whole width-based design exists to eliminate --
+  caught by validating against a real 36-cell, multi-resolution
+  benchmark from the source project before shipping, not assumed safe
+  because it ran without error. Corrected to range-relative, verified
+  via a direct behavioural diff against the source algorithm on the
+  same benchmark (zero disagreements at any tested resolution).
+- **Public `arguments`-block interface**, `functionSignatures.json` for
+  tab-completion, proper Fail-Loud error identifiers for every validation
+  path (`findMonotonicSegments:SizeMismatch`,
+  `findMonotonicSegments:SigmaYSizeMismatch`,
+  `findMonotonicSegments:YReplicatesSizeMismatch`,
+  `findMonotonicSegments:NoNoiseInfo`) -- the source function, as an
+  internal project script, assumed well-formed input implicitly.
+
+Plus `doc/GettingStarted.m`, `doc/WhyValidatedAgainstR.m` (the full
+literature review, the R cross-validation, and an honest account of two
+candidate design approaches tried during the source algorithm's own
+development and found to be dead ends -- kept in the record, not edited
+out), `examples/WorkedExample.m`, and a 9-test suite covering both
+ground-truth ends, error paths, the `SigmaY`/`YReplicates` precedence
+rule, `TrimToleranceK=0` degenerate behaviour, output structure, the
+descending-segment orientation convention, and a live (not just
+gracefully-skipped) R cross-validation against `MonotonicityTest`
+(Huynh, CRAN 2025) -- installed fresh on the development machine
+specifically to exercise the presence path for real, not just confirm
+the absence path degrades gracefully.
+
+**Real bugs caught during test-writing itself, not just during the
+algorithm's own genericisation** -- kept in the record as a reminder
+that writing a test and running it are different things:
+- A noise level in one ground-truth test case exceeded the true
+  function's own per-step signal, making even a genuinely monotonic
+  curve legitimately (correctly) fragment -- a flaky test design, not
+  an algorithm bug, fixed by choosing a noise level with the signal
+  scale in mind.
+- Two tests intended to create a "small dip" instead computed a value
+  that never actually decreased (an arithmetic oversight relative to
+  the test curve's own base slope) -- fixed, then caught landing exactly
+  on a tolerance threshold boundary on the first correction, since the
+  trim condition uses `<=` -- fixed again with deliberate margin either
+  side of the boundary.
+- The R cross-validation test's own first version silently produced no
+  output at all: `r$p.value` was the wrong field name for the
+  `MonotonicityTest` package's actual return object (the real field is
+  `$p`), so `cat(sprintf(...))` printed nothing rather than erroring --
+  found by inspecting the R object's structure directly
+  (`str(r)`/`names(r)`) rather than guessing at the field name a second
+  time.
+
+See `docs/README_MakingToolboxes_v001.md` and
+`docs/TODO_Monotonicity_Toolbox_v001.md` (in the parent
+`PowerLawSimulationPreReg` project) for the general lessons this
+extraction drew on, and the full session-by-session build record.
