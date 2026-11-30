@@ -152,6 +152,27 @@ if numel(x) ~= numel(y)
     error("findMonotonicSegments:SizeMismatch", "%s", ...
         "x and y must have the same number of elements.");
 end
+if numel(x) < 2
+    error("findMonotonicSegments:TooFewPoints", "%s", ...
+        "At least two points are needed.");
+end
+if ~isreal(x) || ~all(isfinite(x))
+    error("findMonotonicSegments:NonFiniteX", "%s", ...
+        "x must be real and finite.");
+end
+if any(diff(x) <= 0)
+    error("findMonotonicSegments:XNotStrictlyIncreasing", "%s", ...
+        "x must be strictly increasing (sorted, no repeated values).");
+end
+if ~isreal(y) || any(isinf(y))
+    error("findMonotonicSegments:InvalidY", "%s", ...
+        "y must be real; use NaN, not Inf, for a missing value.");
+end
+widths = [options.SmoothWidth, options.MinSegWidth];
+if any(isnan(widths) | (widths < 0 & widths ~= -1))
+    error("findMonotonicSegments:InvalidWidth", "%s", ...
+        "SmoothWidth and MinSegWidth must be non-negative.");
+end
 
 % Resolve sigmaY: explicit SigmaY takes precedence over YReplicates.
 if ~isempty(options.SigmaY)
@@ -165,12 +186,31 @@ elseif ~isempty(options.YReplicates)
         error("findMonotonicSegments:YReplicatesSizeMismatch", "%s", ...
             "YReplicates must have one column per element of x.");
     end
-    sigmaY = std(options.YReplicates, 0, 1, 'omitnan');
+    reps = options.YReplicates;
+    if size(reps, 1) < 2
+        error("findMonotonicSegments:TooFewReplicates", "%s", ...
+            "YReplicates needs at least two rows to estimate noise.");
+    end
+    if ~isreal(reps) || any(isinf(reps(:)))
+        error("findMonotonicSegments:InvalidYReplicates", "%s", ...
+            "YReplicates must be real; use NaN, not Inf, for a missing value.");
+    end
+    sigmaY = std(reps, 0, 1, 'omitnan');
+    sigmaY(sum(~isnan(reps), 1) < 2) = NaN;  % one value gives no spread: missing
 else
     error("findMonotonicSegments:NoNoiseInfo", "%s", ...
         "Either SigmaY or YReplicates must be supplied -- this function''s " + ...
         "whole design point is a noise-calibrated trim, and it has no " + ...
         "default noise estimate to fall back on.");
+end
+
+if ~isreal(sigmaY) || any(isinf(sigmaY) | sigmaY < 0)
+    error("findMonotonicSegments:InvalidSigmaY", "%s", ...
+        "SigmaY must be real, non-negative and finite (NaN marks a missing value).");
+end
+if nnz(~isnan(y) & ~isnan(sigmaY)) < 2
+    error("findMonotonicSegments:TooFewPoints", "%s", ...
+        "Fewer than two points have both a value and a noise estimate.");
 end
 
 % Resolve range-relative defaults for SmoothWidth/MinSegWidth. Tied to

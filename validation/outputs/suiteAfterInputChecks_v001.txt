@@ -1,0 +1,49 @@
+Running testFindMonotonicSegments
+.........
+Done testFindMonotonicSegments
+__________
+
+Running testInputValidation
+.......... .........
+Done testInputValidation
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+                                       Var1                                        Var2     Var3     Var4 
+    ___________________________________________________________________________    _____    _____    _____
+
+    "testFindMonotonicSegments/testMonotonicCaseFindsFullDomainSegment"            true     false    false
+    "testFindMonotonicSegments/testNonMonotonicCaseSplitsAtTruePeak"               true     false    false
+    "testFindMonotonicSegments/testSigmaYTakesPrecedenceOverYReplicates"           true     false    false
+    "testFindMonotonicSegments/testMissingNoiseInfoErrors"                         true     false    false
+    "testFindMonotonicSegments/testSizeMismatchErrors"                             true     false    false
+    "testFindMonotonicSegments/testTrimToleranceZeroRecoversZeroToleranceTrim"     true     false    false
+    "testFindMonotonicSegments/testOutputFieldStructure"                           true     false    false
+    "testFindMonotonicSegments/testDescendingSegmentOrientationConvention"         true     false    false
+    "testFindMonotonicSegments/testRCrossValidationAgainstPublicAPI"               true     false    false
+    "testInputValidation/testBadInputErrors(badCall=unsortedX)"                    true     false    false
+    "testInputValidation/testBadInputErrors(badCall=duplicateX)"                   true     false    false
+    "testInputValidation/testBadInputErrors(badCall=nanX)"                         true     false    false
+    "testInputValidation/testBadInputErrors(badCall=infX)"                         true     false    false
+    "testInputValidation/testBadInputErrors(badCall=infY)"                         true     false    false
+    "testInputValidation/testBadInputErrors(badCall=complexY)"                     true     false    false
+    "testInputValidation/testBadInputErrors(badCall=negativeSigma)"                true     false    false
+    "testInputValidation/testBadInputErrors(badCall=infSigma)"                     true     false    false
+    "testInputValidation/testBadInputErrors(badCall=allNaNSigma)"                  true     false    false
+    "testInputValidation/testBadInputErrors(badCall=oneReplicate)"                 true     false    false
+    "testInputValidation/testBadInputErrors(badCall=infReplicate)"                 true     false    false
+    "testInputValidation/testBadInputErrors(badCall=emptyInput)"                   true     false    false
+    "testInputValidation/testBadInputErrors(badCall=onePoint)"                     true     false    false
+    "testInputValidation/testBadInputErrors(badCall=nanSmoothWidth)"               true     false    false
+    "testInputValidation/testBadInputErrors(badCall=nanMinSegWidth)"               true     false    false
+    "testInputValidation/testBadInputErrors(badCall=negSmoothWidth)"               true     false    false
+    "testInputValidation/testBadInputErrors(badCall=negMinSegWidth)"               true     false    false
+    "testInputValidation/testNaNInYStillMeansMissing"                              true     false    false
+    "testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless"    true     false    false
+    "testToolboxSelfContained/testCoreFunctionWorksWithOnlyToolboxOnPath"          true     false    false
+
+29 passed, 0 failed, 0 incomplete of 29
