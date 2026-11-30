@@ -2,6 +2,12 @@
 
 `monotonicity` follows semantic versioning.
 
+## v1.0.2 -- 2026-11-30
+
+Documentation only. The README and help still described the trim as a walk
+to a "strictly-monotonic prefix" and in places called segments monotonic,
+against the limitations stated in v1.0.1. The code that runs is unchanged.
+
 ## v1.0.1 -- 2026-11-30
 
 The segmentation is unchanged: on valid input, v1.0.1 returns what v1.0.0

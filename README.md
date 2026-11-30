@@ -9,18 +9,18 @@ has no connection to that project's power-law or kinematics work -- it's
 a general-purpose curve-analysis tool, offered here as a standalone,
 dependency-light utility.
 
-**Status:** v1.0.1 (2026-11-30). **Correction:** up to v1.0.0 the
+**Status:** v1.0.2 (2026-11-30). **Correction:** up to v1.0.0 the
 documentation said that every returned segment was monotonic and safe to
 invert with `interp1`. That is not so; see Limitations. The segmentation
-itself is unchanged in v1.0.1.
+itself is unchanged since v1.0.0.
 
 ---
 
 ## Why this toolbox
 
 Given a noisy x-y curve, two genuinely different questions can be asked
-of it: "is this whole curve monotonic?" (a global yes/no), or "which
-parts of this curve are monotonic?" (a local, segment-level answer).
+of it: "is this whole curve monotonic?" (a global yes/no), or "where does
+this curve rise and where does it fall?" (a local, segment-level answer).
 Classical nonparametric statistics has real, well-established tools for
 the first question -- Hall & Heckman (2000), Bowman/Jones/Gijbels
 (1998), Ghosal/Sen/van der Vaart (2000) -- but every one of them
@@ -55,12 +55,11 @@ this (nothing found doing the same job; full review in
 ## What's in it
 
 One function: `findMonotonicSegments.m` -- finds rising and falling
-segments in every run of a curve (not just the longest), using a noise-calibrated
-tolerance on the strict-monotonicity trim step so a single noise-scale
-reversal doesn't wrongly truncate an otherwise-real segment. Detection
+segments in every run of a curve (not just the longest). Detection
 (which points form a candidate trend) uses a flat slope threshold on a
-lightly smoothed curve; only the trim step (walking forward to each
-candidate's strictly-monotonic prefix) is noise-tolerant -- a
+lightly smoothed curve. The trim step then cuts each candidate at its
+first step against the trend that is at least as large as the noise
+tolerance; smaller reversals stay in. Only the trim is noise-tolerant: a
 noise-calibrated slope-DETECTION threshold was tried during this
 function's own development and found to be actively counterproductive
 for a structural reason unrelated to any specific formula error (see
@@ -72,9 +71,8 @@ repeated-measures data or repeat draws from an assumed noise model,
 noise estimated internally as the across-draw SD) or a
 caller-supplied per-point noise estimate (`SigmaY`) directly. Width
 parameters (`SmoothWidth`, `MinSegWidth`) default to a value computed
-from the curve's own x-range, not a fixed absolute number -- adapts
-automatically to whatever scale the caller's data is on, and deliberately
-tied to range rather than grid spacing, so the widths do not change when
+from the curve's own x-range, not a fixed absolute number, so they follow
+the scale of x (`SlopeTol` does not). They are tied to range rather than grid spacing, so the widths do not change when
 the same domain is resampled. The result on a noisy curve still can.
 
 ## Installation
@@ -98,7 +96,7 @@ fprintf('Found %d rising, %d descending segments\n', ...
 See `doc/GettingStarted.m` for the full interface (both `SigmaY` and
 `YReplicates` input paths, all name-value options) and
 `examples/WorkedExample.m` for a worked case with a genuine reversal,
-showing exactly where the segmenter correctly refuses to merge across it.
+including the check to make before inverting a segment.
 
 ## Validation
 
@@ -131,7 +129,7 @@ limitations above. `testInputValidation.m` checks that bad input errors.
 point), the `SigmaY`/`YReplicates` precedence rule, error paths,
 `TrimToleranceK=0` recovering zero-tolerance behaviour, output field
 structure, the descending-segment x/y orientation convention, and a live
-R cross-validation (gated on Rscript + the `MonotonicityTest` package
+comparison with R (gated on Rscript + the `MonotonicityTest` package
 being available -- degrades to a clean skip, not a failure, when they
 aren't). `testToolboxSelfContained.m` verifies the toolbox resolves and
 runs correctly with nothing but its own folder on path.
@@ -153,7 +151,7 @@ runs correctly with nothing but its own folder on path.
   local-vs-global framing runs parallel to.)
 - Huynh, D., & Parast, L. MonotonicityTest: An R Package for Efficient
   Nonparametric Monotonicity Testing. CRAN, 2025. (Reference
-  implementation for cross-validation.)
+  implementation for the comparison.)
 
 ## Origin
 
