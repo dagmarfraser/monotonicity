@@ -1,0 +1,482 @@
+Running testInputValidation
+
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=unsortedX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:XNotStrictlyIncreasing'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=duplicateX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:XNotStrictlyIncreasing'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=nanX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:NonFiniteX'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=infX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:NonFiniteX'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=infY).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidY'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=complexY).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidY'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=negativeSigma).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidSigmaY'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=infSigma).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidSigmaY'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=allNaNSigma).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:TooFewPoints'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=oneReplicate).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:TooFewReplicates'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+. 
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=infReplicate).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidYReplicates'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=emptyInput).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'findMonotonicSegments:NoNoiseInfo'
+        Expected Exception:
+            'findMonotonicSegments:TooFewPoints'
+    --> Actual Error Report:
+            Error using findMonotonicSegments (line 170)
+            Either SigmaY or YReplicates must be supplied -- this function''s
+            whole design
+            point is a noise-calibrated trim, and it has no default noise
+            estimate to fall
+            back on.
+            
+            Error in testInputValidation>@()findMonotonicSegments(x,y,args{:})
+            (line 40)
+                        testCase.verifyError(@() findMonotonicSegments(x, y,
+                        args{:}), ...
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=onePoint).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:TooFewPoints'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=nanSmoothWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidWidth'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=nanMinSegWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidWidth'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=negSmoothWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidWidth'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+.
+================================================================================
+Verification failed in testInputValidation/testBadInputErrors(badCall=negMinSegWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'findMonotonicSegments:InvalidWidth'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()findMonotonicSegments(x,y,args{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+================================================================================
+..
+================================================================================
+Verification failed in testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              2          1          1            1      
+    
+    Actual Value:
+         2
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testColumnWithOneFiniteReplicateIsMissingNotNoiseless) at 57
+================================================================================
+
+================================================================================
+Error occurred in testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:index:expected_one_output_from_intermediate_indexing'
+    --------------
+    Error Details:
+    --------------
+    Intermediate dot '.' indexing produced a comma-separated list with 2 values,
+    but it must produce a single value when followed by subsequent indexing
+    operations.
+    
+    Error in
+    testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless
+    (line 58)
+                testCase.verifyEqual([s.rise.x(1) s.rise.x(end)], [1 20]);
+================================================================================
+.
+Done testInputValidation
+__________
+
+Failure Summary:
+
+     Name                                                                       Failed  Incomplete  Reason(s)
+    ========================================================================================================================
+     testInputValidation/testBadInputErrors(badCall=unsortedX)                    X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=duplicateX)                   X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=nanX)                         X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=infX)                         X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=infY)                         X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=complexY)                     X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=negativeSigma)                X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=infSigma)                     X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=allNaNSigma)                  X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=oneReplicate)                 X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=infReplicate)                 X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=emptyInput)                   X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=onePoint)                     X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=nanSmoothWidth)               X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=nanMinSegWidth)               X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=negSmoothWidth)               X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testBadInputErrors(badCall=negMinSegWidth)               X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------------
+     testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless    X         X       Failed by verification.
+                                                                                                    Errored.
+                                       Var1                                        Var2     Var3 
+    ___________________________________________________________________________    _____    _____
+
+    "testInputValidation/testBadInputErrors(badCall=unsortedX)"                    false    true 
+    "testInputValidation/testBadInputErrors(badCall=duplicateX)"                   false    true 
+    "testInputValidation/testBadInputErrors(badCall=nanX)"                         false    true 
+    "testInputValidation/testBadInputErrors(badCall=infX)"                         false    true 
+    "testInputValidation/testBadInputErrors(badCall=infY)"                         false    true 
+    "testInputValidation/testBadInputErrors(badCall=complexY)"                     false    true 
+    "testInputValidation/testBadInputErrors(badCall=negativeSigma)"                false    true 
+    "testInputValidation/testBadInputErrors(badCall=infSigma)"                     false    true 
+    "testInputValidation/testBadInputErrors(badCall=allNaNSigma)"                  false    true 
+    "testInputValidation/testBadInputErrors(badCall=oneReplicate)"                 false    true 
+    "testInputValidation/testBadInputErrors(badCall=infReplicate)"                 false    true 
+    "testInputValidation/testBadInputErrors(badCall=emptyInput)"                   false    true 
+    "testInputValidation/testBadInputErrors(badCall=onePoint)"                     false    true 
+    "testInputValidation/testBadInputErrors(badCall=nanSmoothWidth)"               false    true 
+    "testInputValidation/testBadInputErrors(badCall=nanMinSegWidth)"               false    true 
+    "testInputValidation/testBadInputErrors(badCall=negSmoothWidth)"               false    true 
+    "testInputValidation/testBadInputErrors(badCall=negMinSegWidth)"               false    true 
+    "testInputValidation/testNaNInYStillMeansMissing"                              true     false
+    "testInputValidation/testColumnWithOneFiniteReplicateIsMissingNotNoiseless"    false    true 
+
+18 failed of 19

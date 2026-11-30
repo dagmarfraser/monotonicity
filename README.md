@@ -1,6 +1,6 @@
 # monotonicity
 
-A small, standalone MATLAB toolbox for finding locally-monotonic
+A small, standalone MATLAB toolbox for finding rising and falling
 segments in a noisy curve. Extracted and generalised from an internal
 function of
 [velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)
@@ -9,7 +9,10 @@ has no connection to that project's power-law or kinematics work -- it's
 a general-purpose curve-analysis tool, offered here as a standalone,
 dependency-light utility.
 
-**Status:** v1.0.0 (2026-08-15).
+**Status:** v1.0.1 (2026-11-30). **Correction:** up to v1.0.0 the
+documentation said that every returned segment was monotonic and safe to
+invert with `interp1`. That is not so; see Limitations. The segmentation
+itself is unchanged in v1.0.1.
 
 ---
 
@@ -32,17 +35,27 @@ the literature, MATLAB File Exchange, CRAN, and PyPI before building
 this (nothing found doing the same job; full review in
 `doc/WhyValidatedAgainstR.m`).
 
-The practical motivation: many real analyses need to know not just
-*whether* a noisy measurement curve is well-behaved, but *where*,
-precisely, it's safe to treat locally as invertible -- clinical
-dose-response curves, calibration curves, any forward-map-then-invert
-pipeline where the underlying relationship may fold back on itself in
-regions the analyst can't assume away.
+## Limitations
+
+- **A segment is a trend, not a strictly monotonic sequence.** A step
+  against the trend smaller than `TrimToleranceK` times the local noise SD
+  stays in, and several can add up. Check `all(diff(seg.y) > 0)` before
+  inverting: `interp1` sorts by y without warning and errors on ties.
+- **Each run is cut at its first larger reversal and the rest of that run is
+  dropped.** A curve and its mirror image can give different answers.
+- **Noisy results depend on grid density.** For a straight line with
+  per-draw SD 0.03 and 20 draws, the chance of one segment covering 90% of
+  the domain was 0.74, 0.57, 0.25, 0.06 and 0.00 at 13, 25, 50, 100 and 400
+  points. With 200 draws it was 1.00 at 25 to 100 points.
+- **The tolerance uses the SD of one draw.** If y is a median of many draws,
+  more draws do not tighten it.
+- **`SlopeTol` is in y/x units.** Set it for your data's scale.
+- **No error-rate control.** Segments can be found in pure noise.
 
 ## What's in it
 
-One function: `findMonotonicSegments.m` -- finds ALL locally-monotonic
-segments of a curve (not just the longest), using a noise-calibrated
+One function: `findMonotonicSegments.m` -- finds rising and falling
+segments in every run of a curve (not just the longest), using a noise-calibrated
 tolerance on the strict-monotonicity trim step so a single noise-scale
 reversal doesn't wrongly truncate an otherwise-real segment. Detection
 (which points form a candidate trend) uses a flat slope threshold on a
@@ -61,10 +74,8 @@ caller-supplied per-point noise estimate (`SigmaY`) directly. Width
 parameters (`SmoothWidth`, `MinSegWidth`) default to a value computed
 from the curve's own x-range, not a fixed absolute number -- adapts
 automatically to whatever scale the caller's data is on, and deliberately
-tied to range rather than grid spacing so the result doesn't change if
-the same domain happens to be resampled at a different number of points
-(verified directly, not assumed -- an earlier spacing-relative version
-was caught failing exactly this check before shipping).
+tied to range rather than grid spacing, so the widths do not change when
+the same domain is resampled. The result on a noisy curve still can.
 
 ## Installation
 
@@ -91,13 +102,17 @@ showing exactly where the segmenter correctly refuses to merge across it.
 
 ## Validation
 
-Cross-validated against R's `MonotonicityTest` package (Huynh, CRAN,
+Compared with R's `MonotonicityTest` package (Huynh, CRAN,
 2025), implementing Hall & Heckman (2000): on synthetic ground truth (a
 genuinely monotonic function and one with a known reversal), R correctly
 distinguishes the two cases (p=1.000 vs p<0.05), and `findMonotonicSegments`
-independently agrees -- one segment spanning the domain for the monotonic
-case, a segment boundary landing at the true reversal point for the other.
-See `doc/WhyValidatedAgainstR.m` for the full comparison, methodology
+agrees in the shipped example -- one segment spanning the domain for the monotonic
+case, a segment boundary landing near the true reversal for the other.
+This is a check on two curves, not a validation of segment boundaries: the
+R test answers a global question. Over 40 seeds of the v1.0.0 test (noise SD
+0.03), R was right 40 of 40 times on each curve; this function met the
+test's criterion in 22 (monotonic) and 39 (reversal).
+See `doc/WhyValidatedAgainstR.m` for the comparison, methodology
 review, and the honest account of what was tried and rejected along the
 way (a noise-calibrated detection threshold made things structurally
 *worse*, not better -- kept in the record, not edited out).
@@ -108,7 +123,10 @@ way (a noise-calibrated detection threshold made things structurally
 results = runtests('/path/to/monotonicity/tests');
 ```
 
-9 tests. `testFindMonotonicSegments.m` covers both ground-truth ends
+`testSegmentationRule.m` pins the documented rule exactly, against
+hand-derived cases and an independent implementation, and pins the
+limitations above. `testInputValidation.m` checks that bad input errors.
+`testFindMonotonicSegments.m` covers both ground-truth ends
 (genuinely monotonic, genuinely non-monotonic with a known reversal
 point), the `SigmaY`/`YReplicates` precedence rule, error paths,
 `TrimToleranceK=0` recovering zero-tolerance behaviour, output field
@@ -143,10 +161,8 @@ Generalised from `findBothBranches_v008.m`, developed and validated
 inside
 [velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)
 across a real investigation into simulation grid-density sensitivity in
-a local-monotonicity gate: a 72.2% classification-flip rate on real data
-traced to a genuine algorithmic bug (a zero-tolerance strict-monotonicity
-trim), fixed, independently cross-validated against R, and confirmed at
-7-dataset/42-cell production scale. Two candidate fixes tried and found
+a local-monotonicity gate: a 72.2% classification-flip rate on one 36-cell
+benchmark fell to 0 of 36 with the tolerant trim. Two candidate fixes tried and found
 to be dead ends along the way are documented honestly in the source
 project's own `docs/README_NoiseCalibratedInvertibilityGate_v001.md`,
 not edited out of the record. `monotonicity` has no dependency back on

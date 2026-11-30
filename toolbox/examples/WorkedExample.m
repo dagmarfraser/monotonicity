@@ -15,7 +15,7 @@
 % repeated measurements at each point (not just one noisy curve --
 % genuine repeats or Monte Carlo draws work identically here, only the
 % across-draw spread matters), and want to know: where, precisely, is
-% this curve safely treatable as monotonic?
+% does this curve rise and fall, and is either part one-to-one?
 
 rng(7);
 x = linspace(0, 20, 60);
@@ -51,18 +51,25 @@ for k = 1:numel(segments.desc)
 end
 
 %% Using a segment for local inversion
-% Within a single monotonic segment, |interp1| can safely invert
-% observed y back to x -- something that would be nonsensical (or
+% If a segment's y is strictly increasing, |interp1| can invert
+% observed y back to x. Returned segments need not be, so check -- something that would be nonsensical (or
 % silently wrong, returning an arbitrary one of several valid answers)
 % applied to the whole curve, since the whole curve is not one-to-one.
 
 if ~isempty(segments.rise)
     seg = segments.rise(1);
     targetY = mean(seg.y);  % an arbitrary observed value within this segment's own range
-    recoveredX = interp1(seg.y, seg.x, targetY, 'linear');
-    fprintf('\nWithin the first rising segment, an observed y=%.2f inverts to x=%.2f\n', ...
-        targetY, recoveredX);
-    fprintf('(This inversion is only valid WITHIN this segment''s own y-range,\n');
+    if all(diff(seg.y) > 0)
+        recoveredX = interp1(seg.y, seg.x, targetY, 'linear');
+        fprintf('\nWithin the first rising segment, an observed y=%.2f inverts to x=%.2f\n', ...
+            targetY, recoveredX);
+    else
+        s = sign(seg.y - targetY);
+        fprintf(['\nThe first rising segment contains reversals (%d of %d steps), so it is\n' ...
+            'not one-to-one. It crosses y=%.2f %d time(s).\n'], ...
+            sum(diff(seg.y) <= 0), seg.n - 1, targetY, sum(diff(s) ~= 0));
+    end
+    fprintf('(An inversion is only valid WITHIN this segment''s own y-range,\n');
     fprintf(' [%.2f, %.2f] -- applying it to a y-value from outside the\n', ...
         min(seg.y), max(seg.y));
     fprintf(' segment, or to the whole curve at once, would be meaningless.)\n');

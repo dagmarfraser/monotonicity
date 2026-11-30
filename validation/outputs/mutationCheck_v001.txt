@@ -1,0 +1,46 @@
+SigmaY precedence swapped    failed=1 
+std normalised by N          failed=1 
+sigma = SEM                  failed=1 
+sigma x3                     failed=1 
+SlopeTol default 0           failed=2 
+SlopeTol default 0.3         failed=4 
+TrimK default 3              failed=4 
+TrimK default 0.5            failed=4 
+SmoothWidth default /4       failed=2 
+no smoothing                 failed=7 
+median smoothing             failed=1 
+user SmoothWidth ignored     failed=3 
+user MinSegWidth ignored     failed=1 
+MinSegWidth default 0        failed=2 
+pre-trim width filter off    failed=0 SURVIVED
+post-trim width filter off   failed=2 
+trim removed                 failed=7 
+trim rise <= to <            failed=1 
+trim desc >= to >            failed=1 
+trim desc sign flipped       failed=3 
+trim desc never              failed=2 
+trim uses last bad           failed=1 
+trim off by one              failed=6 
+sigma tol = left point       failed=2 
+sigma tol = max              failed=2 
+meanSlope filter off         failed=1 
+meanSlope = end-to-end       failed=1 
+meanSlope doubled            failed=1 
+only first segment           failed=2 
+segments overwritten         failed=2 
+NaN y not removed            failed=2 
+n off by one                 failed=2 
+run end off by one           failed=4 
+SigmaY size check off        failed=1 
+YRep size check off          failed=1 
+x order check off            failed=2 
+x finite check off           failed=2 
+y check off                  failed=2 
+width check off              failed=4 
+replicate count check off    failed=1 
+replicate value check off    failed=1 
+sigma check off              failed=2 
+single replicate column kept failed=1 
+usable point check off       failed=1 
+1 of 44 mutants survive
+Note: the survivor is equivalent code (the post-trim width check implies it, since a trimmed run is never wider).
