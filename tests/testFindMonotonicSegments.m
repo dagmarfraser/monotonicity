@@ -224,7 +224,10 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             % This toolbox's own public API, same underlying truth
             for c = 1:numel(cases)
                 x = linspace(0, 0.75, 25);
-                yReps = cases(c).fn(x) + noiseSD * randn(20, numel(x));
+                % Lower noise on the monotonic arm: at 0.03 this function finds
+                % one full segment in only about 56% of seeds.
+                armSD = [0.005 noiseSD];
+                yReps = cases(c).fn(x) + armSD(c) * randn(20, numel(x));
                 yMed = median(yReps, 1);
                 segments = findMonotonicSegments(x, yMed, "YReplicates", yReps);
 

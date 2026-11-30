@@ -2,6 +2,24 @@
 
 `monotonicity` follows semantic versioning.
 
+## v1.0.1 -- 2026-11-30
+
+The segmentation is unchanged: on valid input, v1.0.1 returns what v1.0.0
+returned (`validation/equivalenceToV100_v001.m`).
+
+- **Documentation corrected.** Returned segments can contain reversals
+  smaller than the noise tolerance, so `invertible` and "safe to invert with
+  interp1" were wrong. Also now stated: the rest of a run after its first
+  large reversal is dropped; noisy results depend on grid density; `SlopeTol`
+  has units; there is no error-rate control.
+- **Invalid input now errors** (it was accepted silently): unsorted, repeated
+  or non-finite x; Inf or complex y; negative or infinite `SigmaY`; fewer
+  than two replicates; negative or NaN widths; fewer than two usable points.
+  A column with one finite replicate is now missing rather than noise-free.
+- **Tests.** 26 of 35 deliberate code changes went undetected in v1.0.0; see
+  `validation/mutationCheck_v001.m`. The monotonic arm of the R comparison
+  passed on one seed only; its noise is now stated and lower.
+
 ## v1.0.0 -- 2026-08-15
 
 First release. One function, delivered from `PowerLawSimulationPreReg`:

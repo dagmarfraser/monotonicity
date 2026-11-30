@@ -136,7 +136,7 @@ if rStatus == 0 && pkgStatus == 0
     fclose(fid);
     [~, rOut] = system(sprintf('Rscript "%s"', rScript));
     fprintf('R (Hall & Heckman) on the non-monotonic case: %s', rOut);
-    fprintf('(p < 0.05 correctly rejects monotonicity, matching this toolbox''s own conclusion)\n');
+    fprintf('(p < 0.05 rejects monotonicity; the segment above also stops near the reversal)\n');
     rmdir(outDir, 's');
 else
     fprintf(['R cross-validation skipped on this machine (Rscript or the\n' ...

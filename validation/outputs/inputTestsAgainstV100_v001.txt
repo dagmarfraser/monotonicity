@@ -18,7 +18,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=unsortedX)
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -39,7 +39,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=duplicateX
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -60,7 +60,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=nanX).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -81,7 +81,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=infX).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -102,7 +102,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=infY).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -123,7 +123,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=complexY).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -144,7 +144,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=negativeSi
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -165,7 +165,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=infSigma).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -186,7 +186,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=allNaNSigm
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -207,7 +207,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=oneReplica
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 . 
 ================================================================================
@@ -228,7 +228,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=infReplica
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -263,7 +263,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=emptyInput
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -284,7 +284,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=onePoint).
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -305,7 +305,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=nanSmoothW
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -326,7 +326,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=nanMinSegW
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -347,7 +347,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=negSmoothW
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 .
 ================================================================================
@@ -368,7 +368,7 @@ Verification failed in testInputValidation/testBadInputErrors(badCall=negMinSegW
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testBadInputErrors) at 40
 ================================================================================
 ..
 ================================================================================
@@ -391,7 +391,7 @@ Verification failed in testInputValidation/testColumnWithOneFiniteReplicateIsMis
     ------------------
     Stack Information:
     ------------------
-    In /Users/d.s.fraser/Library/CloudStorage/Dropbox/Brain2Bee/stagingForGithub/monotonicity/tests/testInputValidation.m (testInputValidation.testColumnWithOneFiniteReplicateIsMissingNotNoiseless) at 57
+    In monotonicity/tests/testInputValidation.m (testInputValidation.testColumnWithOneFiniteReplicateIsMissingNotNoiseless) at 57
 ================================================================================
 
 ================================================================================

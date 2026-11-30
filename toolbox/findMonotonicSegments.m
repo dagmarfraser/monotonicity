@@ -1,10 +1,25 @@
 function segments = findMonotonicSegments(x, y, options)
-%FINDMONOTONICSEGMENTS Find all locally-monotonic segments of a noisy curve.
+%FINDMONOTONICSEGMENTS Find monotonic-trend segments of a noisy curve.
 %
-% Given a noisy x-y curve, finds ALL locally-monotonic segments (not just
-% the longest), using a noise-calibrated tolerance on the strict-
-% monotonicity trim so a single noise-scale reversal doesn't wrongly
-% truncate an otherwise-real segment. Detection (which points are grouped
+% Given a noisy x-y curve, finds segments with a rising or falling trend, in
+% every run of the curve (not just the longest), using a noise-calibrated
+% tolerance so that a noise-scale reversal does not end a segment.
+%
+% LIMITATIONS (read before using a segment for inversion):
+%   - A segment is a trend, not a strictly monotonic sequence. Any single
+%     step against the trend smaller than TrimToleranceK times the local
+%     SigmaY stays in, and several such steps can add up. Check
+%     all(diff(seg.y) > 0) before calling interp1(seg.y, seg.x, ...):
+%     interp1 sorts by y without warning, and errors on tied values.
+%   - Each run is cut at its first larger reversal and the rest of that run
+%     is dropped, so a curve and its mirror image can give different answers.
+%   - SigmaY is compared with steps of y. If y is the median of many draws
+%     and SigmaY the SD of one draw, the tolerance does not shrink as draws
+%     are added.
+%   - Results on noisy curves depend on how densely x is sampled.
+%   - SlopeTol is in y/x units and does not adapt to the data's scale.
+%   - Segments can be found in pure noise. There is no error-rate control.
+% Detection (which points are grouped
 % into a candidate trend) uses a flat slope threshold on a lightly
 % smoothed curve; the trim step (walking forward to the strictly-
 % monotonic prefix of each candidate) is the part made noise-tolerant.
@@ -30,7 +45,7 @@ function segments = findMonotonicSegments(x, y, options)
 %   segments = findMonotonicSegments(___, Name, Value)
 %
 % INPUTS:
-%   x  -- 1xN or Nx1, the grid/independent variable, sorted ascending.
+%   x  -- 1xN or Nx1, the grid/independent variable, strictly increasing.
 %         Need not be evenly spaced, but the width-based parameters below
 %         assume roughly regular spacing; behaviour on highly irregular
 %         grids is untested.
@@ -47,7 +62,7 @@ function segments = findMonotonicSegments(x, y, options)
 %                       takes precedence (a caller-supplied estimate is
 %                       assumed more considered than an auto-computed
 %                       one).
-%   YReplicates     -- N_REPS x N, repeated y values at each x point --
+%   YReplicates     -- N_REPS x N (N_REPS >= 2), repeated y values at each x point --
 %                       genuine repeated-measures data, or repeat draws
 %                       from an assumed noise model (e.g. Monte Carlo),
 %                       whichever the caller has; this function only
@@ -97,18 +112,19 @@ function segments = findMonotonicSegments(x, y, options)
 %                                  DESCENDING order and y in ASCENDING
 %                                  order (both walked backward together
 %                                  from detection order) -- this keeps y
-%                                  consistently increasing across EVERY
-%                                  segment regardless of direction, which
-%                                  is convenient for direct interp1-based
-%                                  inversion (y -> x) without a direction
-%                                  check at the call site. If you need x
+%                                  increasing in trend across EVERY
+%                                  segment regardless of direction (small
+%                                  reversals can remain; see LIMITATIONS). If you need x
 %                                  in ascending order for a descending
 %                                  segment instead, flip both fields
 %                                  together yourself.
 %                 .n            -- number of points in the segment
-%                 .meanSlope    -- mean slope across the segment (signed:
-%                                  positive for rise, negative for desc)
-%                 .invertible   -- true for every segment in the output
+%                 .meanSlope    -- mean of the point-to-point slopes
+%                                  (normally positive for rise, negative for
+%                                  desc; a noisy segment can have the wrong
+%                                  sign)
+%                 .invertible   -- true for every segment in the output. It
+%                                  is NOT a check that y is one-to-one
 %                                  (segments failing any criterion are
 %                                  never included; this field exists so
 %                                  code written against the original
@@ -123,12 +139,8 @@ function segments = findMonotonicSegments(x, y, options)
 %   fprintf('Found %d rising, %d descending segments\n', ...
 %       numel(segments.rise), numel(segments.desc));
 %
-% See also: the toolbox README for the full validation story (a real
-% 36-cell benchmark achieving 0/36 grid-density-sensitivity flip,
-% independent cross-validation against R's Hall & Heckman 2000
-% implementation on synthetic ground truth, and a real production rerun
-% at 7-dataset/42-cell scale), and why the detection/trim split is
-% designed the way it is.
+% See also: the toolbox README for what has and has not been validated, and
+% doc/WhyValidatedAgainstR for why detection and trim are separate.
 %
 % Dagmar Scott Fraser, University of Birmingham (2026)
 % Extracted from the PowerLawSimulationPreReg project's own

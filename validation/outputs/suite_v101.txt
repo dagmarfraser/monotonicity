@@ -1,0 +1,21 @@
+Running testFindMonotonicSegments
+.........
+Done testFindMonotonicSegments
+__________
+
+Running testInputValidation
+.......... .........
+Done testInputValidation
+__________
+
+Running testSegmentationRule
+........
+Done testSegmentationRule
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+37 passed, 0 failed, 0 incomplete of 37

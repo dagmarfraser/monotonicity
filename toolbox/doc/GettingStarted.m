@@ -1,5 +1,5 @@
 %% Getting Started with monotonicity
-% Finding all the locally-monotonic segments of a noisy curve.
+% Finding rising and falling segments of a noisy curve.
 %
 % *Note on format:* this file uses classic MATLAB publish-style
 % sections (|%%|/|%| comments), not the newer Live Code (|.m|)
@@ -83,14 +83,16 @@ for k = 1:numel(segmentsPeak.desc)
     fprintf('  desc segment %d: x=[%.3f, %.3f]\n', k, ...
         segmentsPeak.desc(k).x(1), segmentsPeak.desc(k).x(end));
 end
-% The rise segment should stop close to x=0.40 (within roughly one grid
-% step) -- it can land on either side of the true reversal depending on
-% grid discretisation and the specific noise draw, not reliably before
-% it. "Close to the true reversal" is the real, tested property; "never
-% runs past it" is not guaranteed and would be an overclaim (see
-% doc/WhyValidatedAgainstR.m's own worked case, which lands at x=0.406
-% with a different noise draw on the same true function -- past the
-% peak by about one grid step, not before it).
+% The rise stops somewhere near the true reversal at x=0.40, on either
+% side of it. How near depends on the grid and the noise draw: this run
+% stops at 0.333, and the case in doc/WhyValidatedAgainstR.m at 0.406.
+
+%% Before inverting a segment
+% A segment is a trend and may contain small reversals. Check first:
+
+for k = 1:numel(segments.rise)
+    fprintf('rise %d strictly increasing: %d\n', k, all(diff(segments.rise(k).y) > 0));
+end
 
 %% Tuning the trim tolerance
 % |TrimToleranceK| controls how much of a local decrease is tolerated
