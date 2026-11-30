@@ -21,13 +21,13 @@ function segments = findMonotonicSegments(x, y, options)
 %   - Segments can be found in pure noise. There is no error-rate control.
 % Detection (which points are grouped
 % into a candidate trend) uses a flat slope threshold on a lightly
-% smoothed curve; the trim step (walking forward to the strictly-
-% monotonic prefix of each candidate) is the part made noise-tolerant.
+% smoothed curve; the trim step, which cuts each candidate at its first step
+% against the trend of at least the noise tolerance, is the noise-tolerant part.
 %
 % Two things distinguish this from existing tooling (checked directly
 % against the literature and MATLAB File Exchange/CRAN/PyPI before this
 % was built, not assumed -- see the toolbox README for the full review):
-%   - LOCAL, not global: finds which SEGMENTS of a curve are monotonic,
+%   - LOCAL, not global: finds which SEGMENTS of a curve rise or fall,
 %     rather than testing whether the WHOLE curve is monotonic as a
 %     single yes/no the way classical nonparametric monotonicity tests do
 %     (Hall & Heckman 2000; Bowman, Jones & Gijbels 1998; Ghosal, Sen &

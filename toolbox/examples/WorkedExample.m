@@ -2,7 +2,7 @@
 % A fuller worked case: a noisy curve that rises, genuinely peaks, then
 % falls -- the situation where naively assuming global monotonicity
 % would silently mislead, and where knowing exactly where the local
-% monotonic stretches are (and are not) matters in practice.
+% rising and falling stretches are matters in practice.
 %
 % *Note on format:* classic MATLAB publish-style sections, not the
 % newer Live Code markup -- see the note at the top of
@@ -28,7 +28,7 @@ yMedian = median(yReplicates, 1);
 %% Naive global check would be misleading
 % The whole curve is obviously not monotonic (it has a real peak) -- a
 % global monotonicity test would correctly say "no", but that single
-% answer throws away the useful information: WHERE is it monotonic, and
+% answer throws away the useful information: WHERE it rises or falls, and
 % for how much of the domain?
 
 fprintf('Full-domain range: y=[%.2f, %.2f]\n', min(yMedian), max(yMedian));

@@ -12,9 +12,9 @@
 
 %% The problem this solves
 % Given a noisy x-y curve, this toolbox answers a LOCAL question: which
-% parts of the curve are monotonic? Not the global "is the whole curve
+% parts of the curve rise or fall? Not the global "is the whole curve
 % monotonic" question classical nonparametric tests answer -- a curve
-% can be locally monotonic in several separate stretches while not being
+% can rise and fall in several separate stretches while not being
 % monotonic overall, and knowing exactly where those stretches are (and
 % where they stop) is often the actually useful thing.
 
