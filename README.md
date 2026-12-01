@@ -98,6 +98,14 @@ See `doc/GettingStarted.m` for the full interface (both `SigmaY` and
 `examples/WorkedExample.m` for a worked case with a genuine reversal,
 including the check to make before inverting a segment.
 
+## Pairs well with inversion
+
+Want to go back from a y value to the x that produced it? Use
+[`inversion`](https://github.com/dagmarfraser/inversion). `monotonicity` shows where a curve rises and where it falls;
+`inversion` reads a value backwards through the curve, with an interval, and says so when several x values fit, when the
+answer is too imprecise, or when the curve never reaches the value. Use it for that, not a segment from here: a segment
+is a trend and can contain small reversals (see Limitations). Neither toolbox needs the other.
+
 ## Validation
 
 Compared with R's `MonotonicityTest` package (Huynh, CRAN,
