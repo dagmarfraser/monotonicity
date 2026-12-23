@@ -2,6 +2,66 @@
 
 `monotonicity` follows semantic versioning.
 
+## v2.0.0 -- 2026-12-23
+
+### Changed
+
+- **New default method, `Method="multiscale"`.** It fits a line to every stretch of points, compares each slope with the
+  noise, and uses one simulated cut-off for all stretches, so that the chance of any false finding on the curve is at most
+  about `Alpha` (0.05). It follows Hall & Heckman (2000) and Khismatullina & Vogt (2020); joining stretches into segments, and
+  letting a rise and the fall after it meet at the highest point between them, are our own steps. See
+  `doc/HowTheMultiscaleMethodWorks.m`. Results differ from v1: far fewer false findings.
+- **The old method is `Method="legacy"`.** It finds the same segments: 0 of 20,000 random inputs differ from v1.0.0 in
+  x, y, n or meanSlope (`validation/equivalenceToV100.m`). **To reproduce earlier results, add `'Method', 'legacy'`.**
+  The old settings (`SlopeTol`, `SmoothWidth`, `MinSegWidth`, `TrimToleranceK`) now error without it, so old code does not
+  change silently if it uses them.
+- With the default method y must be the mean of the draws (the median errors), and `SigmaY` is the SD of the values in y.
+- **Breaking: `segments.desc` is now `segments.fall`,** beside `segments.rise`. In old code, write `fall` for `desc`.
+- **`invertible` is now a check, with both methods:** true if y increases at every step of the segment. Up to v1.0.2 it
+  was always true, whatever the segment.
+- **`meanSlope` with the default method is the slope of a line fitted to the segment.** The mean of the point-to-point
+  slopes, which the legacy method keeps, can be swamped by two close points when x is unevenly spaced, and can even have
+  the wrong sign.
+- `Alpha` runs from 0.01 to 0.5. The cut-off comes from 5000 simulated curves, and below 0.01 too few of them decide it.
+  `validation/cutOffAccuracy.m` shows how far the true rate can be from `Alpha`.
+- **`SigmaY` and `YReplicates` together are now an error.** Up to v1.0.2 `SigmaY` was used without a word.
+
+### Added
+
+- `segments.rise(k).stretches` and `segments.fall(k).stretches`: the stretches of x the error rate is about.
+- A warning when neighbouring values in the rows of `YReplicates` are clearly correlated, which the method does not allow
+  for. With few rows or few points it can miss this; the help says so.
+- The help and the error for a y that is not the mean say that `SigmaY` is taken as exactly known, so a standard error
+  worked out from a few draws gives too many false findings. `validation/fewDraws.m` measures it.
+- `tests/testMultiscaleMethod.m`; `tests/testAgainstRPackages.m` and `validation/compareWithSiZerAndMSinference.m`, beside
+  the R packages SiZer and MSinference; `validation/multiscaleErrorsAndRecovery.m`.
+
+- R is now also found when MATLAB is opened from the macOS Dock, through three helper functions shared by our toolboxes
+  (`toolbox/+monotonicity/+internal`, `tests/testRHelpers.m`). `MONOTONICITY_RSCRIPT` can hold its path. The toolbox itself
+  does not need R.
+- A picture in the README (`images/makeReadmeFigure.m`), and segments in colour in `doc/HowTheMultiscaleMethodWorks.m`.
+
+### Corrected
+
+- Up to v1.0.2 the README and `WhyValidatedAgainstR` said that a search had found no other tool for this. That was wrong:
+  SiZer (Chaudhuri & Marron, 1999) and the R packages `SiZer` and `MSinference` do it. All are now cited and compared.
+
+- `WhyValidatedAgainstR` said that the legacy method and R "agreed when last run". It now shows one example and says so.
+- Removed from the README: figures with no saved script behind them (recovery at 13 to 400 points, 40 seeds of the v1.0.0
+  test, the 36-cell and 108-point comparisons) and a citation of Raue et al. (2009) that nothing here rests on.
+
+### Also changed
+
+- Files in `release/` and `validation/` have plain names, edited in place; git keeps earlier versions. Old names, as
+  used up to v1.0.2: `release/buildToolbox_v001.m`, `release/installCheck_v001.m`,
+  `validation/equivalenceToV100_v001.m`, `validation/mutationCheck_v001.m` and their outputs (now without `_v001`);
+  `validation/outputs/suite_v102.txt` is now `suite.txt`. Removed, superseded by it: `suite_v101.txt` and
+  `suiteAfterInputChecks_v001.txt` (at tag `v1.0.2`).
+- The four defaults are labelled as our own conventions, with a test of what each one does
+  (`validation/defaultSensitivity.m`). They now belong to the legacy method.
+- **Corrected:** the README, help and `WhyValidatedAgainstR` said that the published monotonicity tests all build their
+  null by bootstrap because they assume one curve. That is not so, and the claim is removed.
+
 ## v1.0.2 -- 2026-11-30
 
 Documentation only. The README and help still described the trim as a walk
@@ -111,7 +171,7 @@ that writing a test and running it are different things:
   (`str(r)`/`names(r)`) rather than guessing at the field name a second
   time.
 
-See `docs/README_MakingToolboxes_v001.md` and
+See `docs/README_MakingToolboxes_v002.md` and
 `docs/TODO_Monotonicity_Toolbox_v001.md` (in the parent
 `PowerLawSimulationPreReg` project) for the general lessons this
 extraction drew on, and the full session-by-session build record.

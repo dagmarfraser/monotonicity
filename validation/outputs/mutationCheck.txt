@@ -1,0 +1,79 @@
+both noise inputs allowed    failed=1 
+std normalised by N          failed=2 
+sigma = SEM                  failed=4 
+sigma x3                     failed=2 
+SlopeTol default 0           failed=2 
+SlopeTol default 0.3         failed=5 
+TrimK default 3              failed=4 
+TrimK default 0.5            failed=5 
+SmoothWidth default /4       failed=2 
+no smoothing                 failed=8 
+median smoothing             failed=1 
+user SmoothWidth ignored     failed=5 
+user MinSegWidth ignored     failed=3 
+MinSegWidth default 0        failed=2 
+pre-trim width filter off    failed=0 SURVIVED
+post-trim width filter off   failed=2 
+trim removed                 failed=7 
+trim rise <= to <            failed=1 
+trim fall >= to >            failed=1 
+trim fall sign flipped       failed=4 
+trim fall never              failed=2 
+trim uses last bad           failed=1 
+trim off by one              failed=6 
+sigma tol = left point       failed=2 
+sigma tol = max              failed=2 
+meanSlope filter off         failed=1 
+meanSlope = end-to-end       failed=1 
+meanSlope doubled            failed=1 
+only first segment           failed=2 
+segments overwritten         failed=2 
+NaN y not removed            failed=2 
+n off by one                 failed=2 
+run end off by one           failed=4 
+SigmaY size check off        failed=1 
+YRep size check off          failed=1 
+x order check off            failed=2 
+x finite check off           failed=2 
+y check off                  failed=2 
+width check off              failed=4 
+replicate count check off    failed=1 
+replicate value check off    failed=1 
+sigma check off              failed=2 
+single replicate column kept failed=1 
+usable point check off       failed=1 
+check of other settings off  failed=2 
+default method legacy        failed=17 
+Alpha default 0.5            failed=5 
+mean check off               failed=1 
+linked rows never warned     failed=1 
+linked rows always warned    failed=1 
+SD of a draw, not of the mean failed=2 
+draws taken as exact SD      failed=2 
+one degree of freedom too many failed=1 
+no allowance for length      failed=1 
+cut-off for one side only    failed=2 
+cut-off without a joint maximum failed=5 
+cut-off at 1 - 2 alpha       failed=4 
+rises and falls swapped      failed=12 
+noise ignores uneven SD      failed=2 
+global random stream         failed=2 
+x not centred                failed=3 
+variance term dropped        failed=2 
+shortest stretches not selected failed=1 
+opposite inside kept         failed=1 
+joined across the other direction failed=4 
+never joined                 failed=8 
+falling segment not reversed failed=4 
+segments not ended at turns  failed=2 
+top and bottom swapped       failed=2 
+turn limit below removed     failed=0 SURVIVED
+turn limit above removed     failed=0 SURVIVED
+invertible always true       failed=1 
+fitted slope = mean of steps failed=1 
+smallest Alpha 0.001         failed=1 
+legacy invertible true       failed=1 
+legacy invertible from x     failed=1 
+3 of 76 mutants survive
+Note: the two turn limits are safeguards that keep two points in every segment. No test input needs them.
+Note: the pre-trim survivor is equivalent code (the post-trim width check implies it, since a trimmed run is never wider).

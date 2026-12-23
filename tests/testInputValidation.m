@@ -7,9 +7,13 @@ classdef testInputValidation < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function addToolboxPath(testCase)
+            % release/installCheck runs a copy of this file with no toolbox folder beside it. The
+            % installed toolbox is then the one tested.
             toolboxDir = fullfile(fileparts(mfilename("fullpath")), "..", "toolbox");
-            addpath(toolboxDir);
-            testCase.addTeardown(@() rmpath(toolboxDir));
+            if isfolder(toolboxDir)
+                testCase.applyFixture(matlab.unittest.fixtures.PathFixture(toolboxDir));
+            end
+            testCase.assertNotEmpty(which("findMonotonicSegments"), "The monotonicity toolbox is not on the path.");
         end
     end
 
@@ -28,10 +32,13 @@ classdef testInputValidation < matlab.unittest.TestCase
             "infReplicate",     {{1:10, 1:10, {"YReplicates", [1:10; 1:9 Inf]}, "InvalidYReplicates"}}, ...
             "emptyInput",       {{[], [], {"SigmaY", []}, "TooFewPoints"}}, ...
             "onePoint",         {{1, 1, {"SigmaY", 1}, "TooFewPoints"}}, ...
-            "nanSmoothWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "SmoothWidth", NaN}, "InvalidWidth"}}, ...
-            "nanMinSegWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "MinSegWidth", NaN}, "InvalidWidth"}}, ...
-            "negSmoothWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "SmoothWidth", -5}, "InvalidWidth"}}, ...
-            "negMinSegWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "MinSegWidth", -5}, "InvalidWidth"}})
+            "nanSmoothWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "Method", "legacy", "SmoothWidth", NaN}, "InvalidWidth"}}, ...
+            "nanMinSegWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "Method", "legacy", "MinSegWidth", NaN}, "InvalidWidth"}}, ...
+            "negSmoothWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "Method", "legacy", "SmoothWidth", -5}, "InvalidWidth"}}, ...
+            "negMinSegWidth",   {{1:10, 1:10, {"SigmaY", ones(1,10), "Method", "legacy", "MinSegWidth", -5}, "InvalidWidth"}}, ...
+            "legacySetting",    {{1:10, 1:10, {"SigmaY", ones(1,10), "SlopeTol", 0.05}, "SettingOfOtherMethod"}}, ...
+            "alphaWithLegacy",  {{1:10, 1:10, {"SigmaY", ones(1,10), "Method", "legacy", "Alpha", 0.05}, "SettingOfOtherMethod"}}, ...
+            "medianOfDraws",    {{1:3, [2 2 2], {"YReplicates", [1 1 1; 2 2 2; 6 6 6]}, "NotMeanOfDraws"}})
     end
 
     methods (Test)
@@ -42,8 +49,9 @@ classdef testInputValidation < matlab.unittest.TestCase
         end
 
         function testNaNInYStillMeansMissing(testCase)
-            y = 1:20; y(7) = NaN;
-            s = findMonotonicSegments(1:20, y, "SigmaY", 0.1*ones(1,20));
+            y = 1:20;
+            y(7) = NaN;
+            s = findMonotonicSegments(1:20, y, "Method", "legacy", "SigmaY", 0.1*ones(1,20));
             testCase.verifyNotEmpty(s.rise);
         end
 
@@ -52,8 +60,9 @@ classdef testInputValidation < matlab.unittest.TestCase
             x = 1:20;
             reps = [x; x + 0.1; x - 0.1];
             reps(2:3, 10) = NaN;
-            y = x; y(10) = 8;        % a drop that SD = 0 would act on
-            s = findMonotonicSegments(x, y, "YReplicates", reps);
+            y = x;
+            y(10) = 8;        % a drop that SD = 0 would act on
+            s = findMonotonicSegments(x, y, "Method", "legacy", "YReplicates", reps);
             testCase.verifyEqual(numel(s.rise), 1);
             testCase.verifyEqual([s.rise.x(1) s.rise.x(end)], [1 20]);
             testCase.verifyFalse(ismember(10, s.rise.x));

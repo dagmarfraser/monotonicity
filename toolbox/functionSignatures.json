@@ -7,8 +7,10 @@
         [
             {"name":"x", "kind":"required", "type":["numeric", "row"]},
             {"name":"y", "kind":"required", "type":["numeric", "row"]},
+            {"name":"Method", "kind":"namevalue", "type":["char", "choices={'multiscale','legacy'}"]},
             {"name":"SigmaY", "kind":"namevalue", "type":["numeric", "row"]},
             {"name":"YReplicates", "kind":"namevalue", "type":["numeric", "2d"]},
+            {"name":"Alpha", "kind":"namevalue", "type":["numeric", "scalar"]},
             {"name":"SlopeTol", "kind":"namevalue", "type":["numeric", "scalar"]},
             {"name":"SmoothWidth", "kind":"namevalue", "type":["numeric", "scalar"]},
             {"name":"MinSegWidth", "kind":"namevalue", "type":["numeric", "scalar"]},

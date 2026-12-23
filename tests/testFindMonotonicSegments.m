@@ -1,22 +1,26 @@
 classdef testFindMonotonicSegments < matlab.unittest.TestCase
-%TESTFINDMONOTONICSEGMENTS Unit tests for findMonotonicSegments.m.
+%TESTFINDMONOTONICSEGMENTS Unit tests for the legacy method of findMonotonicSegments.m.
 %
 % Toolbox: monotonicity
 % Covers: known synthetic ground-truth cases (the same two cases used to
 % cross-validate the source algorithm against R's Hall & Heckman
 % implementation in the originating project, reproduced here against the
 % PUBLIC API specifically, not just the internal function), error paths,
-% SigmaY/YReplicates precedence, TrimToleranceK=0 degenerate case, output
-% field structure, descending-segment orientation convention, and R
+% SigmaY with YReplicates, TrimToleranceK=0 degenerate case, output
+% field structure, falling-segment orientation convention, and R
 % cross-validation (gated on Rscript + the MonotonicityTest package
 % actually being available, matching the mantel toolbox's own
 % CompareR-gating pattern).
 
     methods (TestClassSetup)
         function addToolboxPath(testCase)
+            % release/installCheck runs a copy of this file with no toolbox folder beside it. The
+            % installed toolbox is then the one tested.
             toolboxDir = fullfile(fileparts(mfilename("fullpath")), "..", "toolbox");
-            addpath(toolboxDir);
-            testCase.addTeardown(@() rmpath(toolboxDir));
+            if isfolder(toolboxDir)
+                testCase.applyFixture(matlab.unittest.fixtures.PathFixture(toolboxDir));
+            end
+            testCase.assertNotEmpty(which("findMonotonicSegments"), "The monotonicity toolbox is not on the path.");
         end
     end
 
@@ -37,9 +41,9 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             yReps = trueFn(x) + 0.005 * randn(20, numel(x));
             yMed = median(yReps, 1);
 
-            segments = findMonotonicSegments(x, yMed, "YReplicates", yReps);
+            segments = findMonotonicSegments(x, yMed, "Method", "legacy", "YReplicates", yReps);
             testCase.verifyEqual(numel(segments.rise), 1);
-            testCase.verifyEmpty(segments.desc);
+            testCase.verifyEmpty(segments.fall);
             testCase.verifyLessThan(segments.rise(1).x(1), 0.05, ...
                 "Rise segment should start near the domain's own start");
             testCase.verifyGreaterThan(segments.rise(1).x(end), 0.70, ...
@@ -55,38 +59,48 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             yReps = trueFn(x) + 0.03 * randn(20, numel(x));
             yMed = median(yReps, 1);
 
-            segments = findMonotonicSegments(x, yMed, "YReplicates", yReps);
+            segments = findMonotonicSegments(x, yMed, "Method", "legacy", "YReplicates", yReps);
             testCase.verifyNotEmpty(segments.rise);
             testCase.verifyLessThan(segments.rise(1).x(end), 0.45, ...
                 "Rise segment must not extend past the true peak at x=0.40");
         end
 
-        function testSigmaYTakesPrecedenceOverYReplicates(testCase)
-            % A GENUINE local dip (not just a shrunk increase -- must
-            % actually decrease) whose trim outcome depends on which
-            % noise scale is used, so this test actually exercises the
-            % precedence logic rather than a case sigma can't affect
-            % either way.
+        function testBothNoiseInputsError(testCase)
+            draws = (1:10) + [-1; 1];
+            for method = ["multiscale" "legacy"]
+                testCase.verifyError(@() findMonotonicSegments(1:10, 1:10, "Method", method, ...
+                    "SigmaY", ones(1, 10), "YReplicates", draws), "findMonotonicSegments:TwoNoiseInputs");
+            end
+        end
+
+        function testToleranceFollowsSigmaY(testCase)
+            % A fall of 0.5 from x = 9 to x = 10 cuts the rise when the noise is small, not when it is large.
             x = 0:1:20;
-            y = double(x);
-            y(11) = y(11) - 1.5;  % base slope 1/step -> net decrease of 0.5, clear margin either side of a K=1,sigma=1 threshold of 1.0
-            replicatesImplyingLargeSigma = y + 50 * randn(10, numel(x));
+            y = x;
+            y(11) = y(11) - 1.5;
+            small = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", 0.1*ones(size(x)));
+            testCase.verifyLessThan(small.rise(1).x(end), 10);
+            large = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", 100*ones(size(x)));
+            testCase.verifyGreaterThan(large.rise(1).x(end), 15);
+        end
 
-            % SigmaY explicitly small -> the dip (0.5) clearly exceeds a small tolerance -> truncated
-            segSmallSigma = findMonotonicSegments(x, y, "SigmaY", 0.1*ones(size(x)), ...
-                "YReplicates", replicatesImplyingLargeSigma);
-            testCase.verifyLessThan(segSmallSigma.rise(1).x(end), 10, ...
-                "Explicit small SigmaY should truncate at the dip");
-
-            % SigmaY explicitly large -> the SAME dip is clearly within a large tolerance -> full segment
-            segLargeSigma = findMonotonicSegments(x, y, "SigmaY", 100*ones(size(x)), ...
-                "YReplicates", replicatesImplyingLargeSigma);
-            testCase.verifyGreaterThan(segLargeSigma.rise(1).x(end), 15, ...
-                "Explicit large SigmaY should absorb the same dip as noise");
+        function testInvertibleIsACheckInLegacyToo(testCase)
+            % The same dip, inside the tolerance: the segment runs through it, in both directions.
+            x = 0:1:20;
+            y = x;
+            y(11) = y(11) - 1.5;
+            sigma = ones(size(x));
+            up = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", sigma);
+            testCase.verifyEqual([up.rise.invertible], false);
+            down = findMonotonicSegments(x, -y, "Method", "legacy", "SigmaY", sigma);
+            testCase.verifyEqual([down.fall.invertible], false);
+            clean = findMonotonicSegments(x, -x, "Method", "legacy", "SigmaY", sigma);
+            testCase.verifyEqual([clean.fall.invertible], true);
         end
 
         function testMissingNoiseInfoErrors(testCase)
-            x = 1:10; y = 1:10;
+            x = 1:10;
+            y = 1:10;
             testCase.verifyError(@() findMonotonicSegments(x, y), ...
                 "findMonotonicSegments:NoNoiseInfo");
         end
@@ -113,8 +127,8 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             y(11) = y(11) - 1.5;
             sigmaY = 1 * ones(size(x));
 
-            segZeroTol = findMonotonicSegments(x, y, "SigmaY", sigmaY, "TrimToleranceK", 0);
-            segTolerant = findMonotonicSegments(x, y, "SigmaY", sigmaY, "TrimToleranceK", 1);
+            segZeroTol = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", sigmaY, "TrimToleranceK", 0);
+            segTolerant = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", sigmaY, "TrimToleranceK", 1);
 
             testCase.verifyLessThan(segZeroTol.rise(1).x(end), 10, ...
                 "Zero tolerance should truncate right at the dip");
@@ -126,10 +140,10 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             x = linspace(0, 5, 15);
             y = x .^ 2;  % monotonic rising, not linear
             sigmaY = 0.1 * ones(size(x));
-            segments = findMonotonicSegments(x, y, "SigmaY", sigmaY);
+            segments = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", sigmaY);
 
             testCase.verifyTrue(isfield(segments, "rise"));
-            testCase.verifyTrue(isfield(segments, "desc"));
+            testCase.verifyTrue(isfield(segments, "fall"));
             testCase.verifyNotEmpty(segments.rise);
             seg = segments.rise(1);
             for fld = ["x", "y", "n", "meanSlope", "invertible"]
@@ -141,95 +155,70 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
             testCase.verifyGreaterThan(seg.meanSlope, 0);
         end
 
-        function testDescendingSegmentOrientationConvention(testCase)
-            % Documented convention: descending segments have x in
+        function testFallingSegmentOrientationConvention(testCase)
+            % Documented convention: falling segments have x in
             % DESCENDING order and y in ASCENDING order (both walked
             % backward together) -- verified directly, not assumed from
             % the docstring alone.
             x = linspace(0, 10, 20);
-            y = -x;  % purely descending
+            y = -x;  % falls all the way
             sigmaY = 0.1 * ones(size(x));
-            segments = findMonotonicSegments(x, y, "SigmaY", sigmaY);
+            segments = findMonotonicSegments(x, y, "Method", "legacy", "SigmaY", sigmaY);
 
             testCase.verifyEmpty(segments.rise);
-            testCase.verifyNotEmpty(segments.desc);
-            seg = segments.desc(1);
+            testCase.verifyNotEmpty(segments.fall);
+            seg = segments.fall(1);
             testCase.verifyTrue(issorted(seg.x, "descend"), ...
-                "Descending segment's x should be in descending order per documented convention");
+                "A falling segment's x should be in descending order per documented convention");
             testCase.verifyTrue(issorted(seg.y, "ascend"), ...
-                "Descending segment's y should be in ascending order per documented convention");
+                "A falling segment's y should be in ascending order per documented convention");
             testCase.verifyLessThan(seg.meanSlope, 0);
         end
 
         function testRCrossValidationAgainstPublicAPI(testCase)
-            % Reproduces Finding #157's R cross-validation (Hall & Heckman
-            % 2000, via the MonotonicityTest CRAN package) against THIS
-            % TOOLBOX'S PUBLIC API specifically -- Finding #157 validated
-            % the internal source function directly, not the extracted
-            % public interface. Gated on Rscript + the package actually
-            % being available, matching mantel's own CompareR pattern --
-            % skips cleanly, does not fail, when unavailable.
-            rPath = testFindMonotonicSegments.whichRscript();
-            testCase.assumeTrue(~isempty(rPath), ...
-                "Rscript not on path on this machine; R cross-validation not applicable.");
-
-            [status, ~] = system(sprintf('%s -e "library(MonotonicityTest)" 2>&1', rPath));
-            testCase.assumeTrue(status == 0, ...
-                "MonotonicityTest R package not installed on this machine; R cross-validation not applicable.");
+            % A line and a peak: R's MonotonicityTest (Hall & Heckman, 2000) should reject
+            % monotonicity for the peak only, and the legacy method should find the whole line
+            % and stop near the peak. Skipped without R and that package.
+            variable = "MONOTONICITY_RSCRIPT";
+            testCase.assumeTrue(monotonicity.internal.findRscript(variable) ~= "", "Rscript not found.");
 
             rng(2026);
-            outDir = tempname();
-            mkdir(outDir);
-            testCase.addTeardown(@() rmdir(outDir, "s"));
-
             cases = struct( ...
                 "name", {"CaseA_monotonic", "CaseB_nonmonotonic"}, ...
                 "fn", {@(xx) 0.4 * xx, @(xx) -(xx - 0.40) .^ 2 + 0.16});
             noiseSD = 0.03;
             expectedMonotonic = [true, false];
 
+            inputs = struct();
             for c = 1:numel(cases)
                 xR = sort(rand(300, 1) * 0.75);
-                yR = cases(c).fn(xR) + noiseSD * randn(size(xR));
-                writematrix([xR, yR], fullfile(outDir, cases(c).name + "_R.csv"));
+                inputs.(cases(c).name) = [xR, cases(c).fn(xR) + noiseSD * randn(size(xR))];
             end
-
-            rScript = fullfile(outDir, "run.R");
-            fid = fopen(rScript, "w");
-            fprintf(fid, 'library(MonotonicityTest)\n');
-            for c = 1:numel(cases)
-                fprintf(fid, 'd <- read.csv("%s", header=FALSE)\n', ...
-                    strrep(fullfile(outDir, cases(c).name + "_R.csv"), '\', '/'));
-                fprintf(fid, 'r <- monotonicity_test(d$V1, d$V2, boot_num=200, seed=2026)\n');
-                fprintf(fid, 'cat(sprintf("%s p=%%.4f\\n", r$p))\n', cases(c).name);
-            end
-            fclose(fid);
-
-            [status, out] = system(sprintf('%s "%s"', rPath, rScript));
-            testCase.assumeEqual(status, 0, "R script failed to run.");
-
-            for c = 1:numel(cases)
-                tok = regexp(out, cases(c).name + " p=([\d\.]+)", "tokens");
-                testCase.assumeNotEmpty(tok, sprintf("Could not parse R output for %s", cases(c).name));
-                pVal = str2double(tok{1}{1});
-                if expectedMonotonic(c)
-                    testCase.verifyGreaterThan(pVal, 0.5, ...
-                        sprintf("%s: R should fail to reject monotonicity", cases(c).name));
-                else
-                    testCase.verifyLessThan(pVal, 0.05, ...
-                        sprintf("%s: R should reject monotonicity", cases(c).name));
-                end
-            end
+            source = [
+                "p <- sapply(c('CaseA_monotonic', 'CaseB_nonmonotonic'), function(name) {"
+                "  d <- read.csv(paste0(name, '.csv'), header = FALSE)"
+                "  MonotonicityTest::monotonicity_test(d$V1, d$V2, boot_num = 200, seed = 2026)$p"
+                "})"
+                "write.csv(data.frame(p = p), 'result.csv', row.names = FALSE)"
+                ];
+            lastwarn("", "");
+            result = monotonicity.internal.runRScript(source, inputs, "MonotonicityTest", ...
+                "testFindMonotonicSegments", variable);
+            [~, warningId] = lastwarn;
+            testCase.assumeFalse(endsWith(warningId, ":NoRPackage"), "MonotonicityTest is not installed.");
+            testCase.assertNotEmpty(result, "The R script failed.");
+            testCase.verifyGreaterThan(result.p(1), 0.5, "R should not reject monotonicity for the line");
+            testCase.verifyLessThan(result.p(2), 0.05, "R should reject monotonicity for the peak");
 
             % This toolbox's own public API, same underlying truth
             for c = 1:numel(cases)
                 x = linspace(0, 0.75, 25);
-                % Lower noise on the monotonic arm: at 0.03 this function finds
-                % one full segment in only about 56% of seeds.
+                % Lower noise on the monotonic arm: at 0.03 the legacy method often
+                % breaks the line into pieces.
                 armSD = [0.005 noiseSD];
                 yReps = cases(c).fn(x) + armSD(c) * randn(20, numel(x));
                 yMed = median(yReps, 1);
-                segments = findMonotonicSegments(x, yMed, "YReplicates", yReps);
+                segments = findMonotonicSegments(x, yMed, "Method", "legacy", "YReplicates", yReps);
 
                 if expectedMonotonic(c)
                     testCase.verifyEqual(numel(segments.rise), 1, ...
@@ -241,17 +230,6 @@ classdef testFindMonotonicSegments < matlab.unittest.TestCase
                     testCase.verifyLessThan(segments.rise(1).x(end), 0.45, ...
                         sprintf("%s: must not extend past the true peak at x=0.40", cases(c).name));
                 end
-            end
-        end
-    end
-
-    methods (Static, Access = private)
-        function p = whichRscript()
-            [status, out] = system('which Rscript 2>&1');
-            if status == 0 && ~isempty(strtrim(out))
-                p = strtrim(out);
-            else
-                p = '';
             end
         end
     end

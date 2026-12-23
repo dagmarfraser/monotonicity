@@ -7,7 +7,7 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
 % other project paths for its own source-comparison purposes. This class
 % adds ONLY the toolbox directory to a freshly restored default path and
 % confirms the public function still resolves and runs correctly -- see
-% docs/README_MakingToolboxes_v001.md ("Self-containment is not proven by
+% docs/README_MakingToolboxes_v002.md ("Self-containment is not proven by
 % tests that add convenience paths").
 
     properties (Constant)
@@ -30,19 +30,21 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
             sigmaY = 0.05 * ones(size(x));
             segments = findMonotonicSegments(x, y, "SigmaY", sigmaY);
             testCase.verifyClass(segments, "struct");
-            testCase.verifyTrue(isfield(segments, "rise") && isfield(segments, "desc"));
-            testCase.verifyGreaterThan(numel(segments.rise) + numel(segments.desc), 0);
+            testCase.verifyTrue(isfield(segments, "rise") && isfield(segments, "fall"));
+            testCase.verifyGreaterThan(numel(segments.rise) + numel(segments.fall), 0);
 
             % YReplicates convenience path -- no Statistics and Machine
             % Learning Toolbox dependency required for this (std is base
             % MATLAB), confirmed by this test running with only the
-            % toolbox directory on path.
+            % toolbox directory on path. Both methods.
             rng(1);
             yReps = sin(x) + 0.05 * randn(15, numel(x));
-            yMed = median(yReps, 1);
-            segments2 = findMonotonicSegments(x, yMed, "YReplicates", yReps);
+            yMean = mean(yReps, 1);
+            segments2 = findMonotonicSegments(x, yMean, "YReplicates", yReps);
             testCase.verifyClass(segments2, "struct");
-            testCase.verifyGreaterThan(numel(segments2.rise) + numel(segments2.desc), 0);
+            testCase.verifyGreaterThan(numel(segments2.rise) + numel(segments2.fall), 0);
+            segments3 = findMonotonicSegments(x, yMean, "YReplicates", yReps, "Method", "legacy");
+            testCase.verifyGreaterThan(numel(segments3.rise) + numel(segments3.fall), 0);
         end
     end
 end

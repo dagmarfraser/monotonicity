@@ -1,43 +1,21 @@
 %% Why Validated Against R
-% The literature review behind this toolbox's design, the R
-% cross-validation, and an honest account of two approaches tried during
-% the source algorithm's own development that turned out to be dead
-% ends -- kept in the record deliberately, not edited out.
-%
-% *Note on format:* classic MATLAB publish-style sections, not the
-% newer Live Code markup -- see the note at the top of
-% |doc/GettingStarted.m| for why.
+% The record of the legacy method: how it was checked against R, and two
+% approaches tried and rejected while it was being developed, kept here
+% deliberately. For the default method see |doc/HowTheMultiscaleMethodWorks.m|.
 
-%% The gap this toolbox fills
-% Classical nonparametric monotonicity testing is a real, established
-% literature:
+%% Correction: this was not the first tool of its kind
+% Up to v1.0.2 this page and the README said that a search of the literature,
+% MATLAB File Exchange, CRAN and PyPI had found nothing that finds the rising
+% and falling parts of a noisy curve. That was wrong. SiZer (Chaudhuri & Marron
+% 1999) has done so since 1999, and the CRAN packages |SiZer| and |MSinference|
+% (Khismatullina & Vogt 2020) are available in R. Both are described, and
+% compared with this toolbox, in |doc/HowTheMultiscaleMethodWorks.m| and
+% |validation/compareWithSiZerAndMSinference.m|.
 %
-% * Hall, P., & Heckman, N. E. (2000). Testing for monotonicity of a
-%   regression mean by calibrating for linear functions. The Annals of
-%   Statistics, 28(1), 20-39.
-% * Bowman, A. W., Jones, M. C., & Gijbels, I. (1998). Testing
-%   monotonicity of regression. Journal of Computational and Graphical
-%   Statistics, 7(4), 489-500.
-% * Ghosal, S., Sen, A., & van der Vaart, A. W. (2000). Testing
-%   monotonicity of regression. The Annals of Statistics, 28(4),
-%   1054-1082.
-%
-% All three solve a HARDER problem than this toolbox actually needs
-% solved: they assume only ONE noisy realisation of the curve is
-% available, so they all have to synthesise a bootstrap null
-% distribution to get a p-value. Checked directly (not assumed) against
-% MATLAB File Exchange, CRAN, and PyPI before building this toolbox:
-% nothing found that (a) finds LOCAL segments of a curve that isn't
-% globally monotonic, rather than testing global monotonicity as a
-% single yes/no, or (b) estimates noise directly from repeated draws
-% (genuine repeated-measures data, or repeat draws from an assumed
-% noise model -- the mechanism doesn't care which) instead of
-% manufacturing a null from a single curve's own residuals. A real,
-% currently-maintained R
-% implementation of Hall & Heckman does exist --
-% |MonotonicityTest| (Huynh & Parast, CRAN, published 2025-11-06) -- and
-% is what this toolbox is cross-validated against below. Nothing
-% equivalent was found in MATLAB or Python.
+% The published tests of Hall & Heckman (2000), Bowman, Jones & Gijbels (1998)
+% and Ghosal, Sen & van der Vaart (2000) ask whether a whole curve is monotonic.
+% The R package |MonotonicityTest| (Huynh & Parast, CRAN, 2025) implements the
+% first, and is what the legacy method is compared with below.
 
 %% Two approaches tried and rejected during the source algorithm's own development
 % Kept here honestly because they inform WHY the shipped design looks
@@ -54,8 +32,9 @@
 % standard error is proportional to |1/dx| (grid spacing) -- meaning at
 % COARSER grid resolution, the threshold gets MORE permissive exactly
 % where it should get more conservative. This is a property of any
-% finite-difference slope-significance test, not a bug specific to one
-% implementation.
+% test on the slope from one point to the next, not a bug specific to one
+% implementation. Slopes fitted over longer stretches do not have it: the
+% multiscale method, added later, uses those, and is noise-calibrated.
 
 %%
 % *Rejected approach 2: fitting and extrapolating beyond the observed
@@ -81,70 +60,52 @@
 % |SlopeTol| parameter is NOT noise-calibrated but |TrimToleranceK| is --
 % a deliberate, tested design choice, not an inconsistency.
 
-%% R cross-validation
-% Two synthetic ground-truth cases: a genuinely monotonic function, and
-% one with a known reversal at a specific point.
+%% Side by side with R
+% Two made-up curves with known shapes: a straight line, which only rises, and a
+% peak at x = 0.40. The legacy method says where each rises. R's MonotonicityTest
+% (Hall & Heckman 2000) says whether the whole curve can be monotonic.
 
 rng(2026);
-xMono = linspace(0, 0.75, 25);
-trueFnMono = @(xx) 0.4 * xx;
-yMonoReps = trueFnMono(xMono) + 0.005 * randn(20, numel(xMono));
-yMonoMed = median(yMonoReps, 1);
+x = linspace(0, 0.75, 25);
+line = @(x) 0.4*x;
+peak = @(x) 0.16 - (x - 0.40).^2;
 
-xPeak = linspace(0, 0.75, 25);
-trueFnPeak = @(xx) -(xx - 0.40).^2 + 0.16;
-yPeakReps = trueFnPeak(xPeak) + 0.03 * randn(20, numel(xPeak));
-yPeakMed = median(yPeakReps, 1);
-
-%%
-% This toolbox's own result on both cases:
-
-segMono = findMonotonicSegments(xMono, yMonoMed, 'YReplicates', yMonoReps);
-fprintf('Monotonic case: %d segment(s), spanning x=[%.3f, %.3f]\n', ...
-    numel(segMono.rise), segMono.rise(1).x(1), segMono.rise(1).x(end));
-
-segPeak = findMonotonicSegments(xPeak, yPeakMed, 'YReplicates', yPeakReps);
-fprintf('Non-monotonic case: rise segment stops at x=%.3f (true peak is at x=0.40)\n', ...
-    segPeak.rise(1).x(end));
+lineDraws = line(x) + 0.005*randn(20, numel(x));
+peakDraws = peak(x) + 0.03*randn(20, numel(x));
+onLine = findMonotonicSegments(x, median(lineDraws, 1), 'YReplicates', lineDraws, 'Method', 'legacy');
+onPeak = findMonotonicSegments(x, median(peakDraws, 1), 'YReplicates', peakDraws, 'Method', 'legacy');
+fprintf('Line: %d rise, from x = %.2f to %.2f\n', ...
+    numel(onLine.rise), onLine.rise(1).x(1), onLine.rise(1).x(end));
+fprintf('Peak: the first rise stops at x = %.2f (true peak at 0.40)\n', onPeak.rise(1).x(end));
 
 %%
-% R's |MonotonicityTest| package (Hall & Heckman 2000) on the same
-% underlying ground truth, run via |system()| if Rscript and the package
-% are available on this machine -- this section degrades gracefully
-% (prints a note, does not error) if they are not, since R is an
-% optional cross-validation dependency, not a hard requirement of the
-% toolbox itself.
+% R gets 300 points of each curve, with noise of SD 0.03. A p value below 0.05 says
+% that the curve is not monotonic. This part needs R and its package
+% MonotonicityTest. Without them there is a warning, and the page goes on.
 
-[rStatus, ~] = system('which Rscript');
-if rStatus == 0
-    [pkgStatus, ~] = system('Rscript -e "library(MonotonicityTest)" 2>&1');
-else
-    pkgStatus = 1;
+xForR = sort(0.75*rand(300, 1));
+curves = struct('line', [xForR, line(xForR) + 0.03*randn(300, 1)], ...
+    'peak', [xForR, peak(xForR) + 0.03*randn(300, 1)]);
+source = [
+    "p <- function(file) {"
+    "  d <- read.csv(file, header = FALSE)"
+    "  MonotonicityTest::monotonicity_test(d$V1, d$V2, boot_num = 200, seed = 2026)$p"
+    "}"
+    "result <- data.frame(line = p('line.csv'), peak = p('peak.csv'))"
+    "write.csv(result, 'result.csv', row.names = FALSE)"
+    ];
+p = monotonicity.internal.runRScript(source, curves, ...
+    "MonotonicityTest", "WhyValidatedAgainstR", "MONOTONICITY_RSCRIPT");
+if ~isempty(p)
+    assert(all(isfinite([p.line p.peak])), 'R returned no p value.');
+    asText = @(p) replace(compose("p = %.2f", p), "p = 0.00", "p < 0.01");   % 200 samples cannot show p = 0
+    fprintf('R, from 200 bootstrap samples: %s for the line, %s for the peak\n', asText(p.line), asText(p.peak));
 end
 
-if rStatus == 0 && pkgStatus == 0
-    outDir = tempname(); mkdir(outDir);
-    xR = sort(rand(300, 1) * 0.75);
-    yR = trueFnPeak(xR) + 0.03 * randn(size(xR));
-    writematrix([xR, yR], fullfile(outDir, 'peak.csv'));
-    rScript = fullfile(outDir, 'run.R');
-    fid = fopen(rScript, 'w');
-    fprintf(fid, 'library(MonotonicityTest)\n');
-    fprintf(fid, 'd <- read.csv("%s", header=FALSE)\n', strrep(fullfile(outDir, 'peak.csv'), '\', '/'));
-    fprintf(fid, 'r <- monotonicity_test(d$V1, d$V2, boot_num=200, seed=2026)\n');
-    fprintf(fid, 'cat(sprintf("p=%%.4f\\n", r$p))\n');
-    fclose(fid);
-    [~, rOut] = system(sprintf('Rscript "%s"', rScript));
-    fprintf('R (Hall & Heckman) on the non-monotonic case: %s', rOut);
-    fprintf('(p < 0.05 rejects monotonicity; the segment above also stops near the reversal)\n');
-    rmdir(outDir, 's');
-else
-    fprintf(['R cross-validation skipped on this machine (Rscript or the\n' ...
-        'MonotonicityTest package not available). Both agreed when last\n' ...
-        'run with them present -- see testFindMonotonicSegments.m''s own\n' ...
-        'testRCrossValidationAgainstPublicAPI, which runs this same\n' ...
-        'comparison as part of the test suite whenever they are.\n']);
-end
+%%
+% This is one example of each curve, not a measure of how often the two agree. The
+% test testRCrossValidationAgainstPublicAPI makes the same comparison. For error
+% rates and shares recovered over many curves, see validation/outputs.
 
 %% See also
 % |doc/GettingStarted.m| for the basic interface.

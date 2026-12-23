@@ -1,0 +1,2 @@
+0 of 20000 inputs differ (26747 segments compared: x, y, n, meanSlope)
+12745 of those segments contain a reversal; v1 called every segment invertible
