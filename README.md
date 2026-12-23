@@ -17,8 +17,10 @@ falling part, with one 5% chance of a false finding for the whole curve.
 
 Download `monotonicity.mltbx` and `installRelease.m` from the
 [Releases page](https://github.com/dagmarfraser/monotonicity/releases) into one folder, and run
-`installRelease("monotonicity.mltbx")` there. It uninstalls any earlier version first. A double-click may not: MATLAB can then
-keep both and go on using the old one. Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes.
+`installRelease("monotonicity.mltbx")` there. It lists the earlier versions it finds and asks before it replaces them. After a
+double-click, MATLAB can keep both versions and go on using the old one.
+
+Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes.
 
 ## Try it
 
