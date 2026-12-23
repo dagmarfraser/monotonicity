@@ -3,7 +3,7 @@ function out = buildToolbox(version)
 %   The ID is the one File Exchange holds for this toolbox; it refuses any other.
 %   Minimum release R2021a. The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments
-    version (1,1) string = "2.0.1"
+    version (1,1) string = "2.0.2"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 toolboxFolder = fullfile(root, "toolbox");

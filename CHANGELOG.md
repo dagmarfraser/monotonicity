@@ -2,12 +2,20 @@
 
 `monotonicity` follows semantic versioning.
 
+## v2.0.2 -- 2026-12-23
+
+- New `installRelease.m`, attached to the release beside the toolbox file. It uninstalls earlier versions, installs the
+  new one and checks which copy MATLAB calls. Its tests are `release/testInstallRelease.m`; they need a separate MATLAB
+  setup, described there, so `runtests("tests")` does not include them.
+- Corrected: v2.0.1 said that with two versions installed MATLAB goes on using the old one. It may use either.
+- Nothing in `toolbox/` has changed.
+
 ## v2.0.1 -- 2026-12-23
 
 - The package now has the ID under which MATLAB File Exchange knows this toolbox. File Exchange refused v2.0.0 because the
   ID was a different one. Nothing in `toolbox/` has changed.
 - **If you installed an earlier version from GitHub, uninstall it first** (Add-On Manager). MATLAB sees the new ID as
-  another toolbox: it would install both and go on using the old one.
+  another toolbox: it can keep both and go on using the old one.
 
 ## v2.0.0 -- 2026-12-23
 
