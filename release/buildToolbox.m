@@ -1,13 +1,13 @@
 function out = buildToolbox(version)
 %BUILDTOOLBOX Package toolbox/ as release/monotonicity.mltbx (saved build script).
-%   Same GUID as v1.0.0, minimum release R2021a. The .mltbx is ignored by git;
-%   attach it to the GitHub Release.
+%   The ID is the one File Exchange holds for this toolbox; it refuses any other.
+%   Minimum release R2021a. The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments
-    version (1,1) string = "2.0.0"
+    version (1,1) string = "2.0.1"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 toolboxFolder = fullfile(root, "toolbox");
-options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "6f530992-1604-4495-b0a8-fcb04cd7935a");
+options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "762f753c-4b60-471e-8c6e-f295a6390732");
 options.ToolboxName    = "monotonicity";
 options.ToolboxVersion = version;
 options.Summary        = "Find where a noisy curve rises and where it falls, with one joint error rate.";

@@ -10,13 +10,14 @@ falling part, with one 5% chance of a false finding for the whole curve.
 
 *Left: the example below. Right: a curve that is really flat, with the same noise. Made by `images/makeReadmeFigure.m`.*
 
-**Status:** v2.0.0 (2026-12-23), with a **new default method**. For the old results, add `'Method', 'legacy'`, and write
+**Status:** v2.0.1 (2026-12-23), with a **new default method**. For the old results, add `'Method', 'legacy'`, and write
 `fall` for `desc`; see the CHANGELOG.
 
 ## Install
 
 Download the toolbox from the [Releases page](https://github.com/dagmarfraser/monotonicity/releases) and double-click it.
-Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes.
+Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. If you installed an earlier version
+from GitHub, uninstall it first in the Add-On Manager.
 
 ## Try it
 
