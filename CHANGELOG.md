@@ -5,7 +5,7 @@
 ## v2.0.2 -- 2026-12-23
 
 - New `installRelease.m`, attached to the release beside the toolbox file. It lists the earlier versions it finds,
-  asks before it replaces them, installs the new one and checks which copy MATLAB calls. Its tests are `release/testInstallRelease.m`; they need a separate MATLAB
+  asks before it replaces them, installs the new one and checks which copy MATLAB finds. Its tests are `release/testInstallRelease.m`; they need a separate MATLAB
   setup, described there, so `runtests("tests")` does not include them.
 - Corrected: v2.0.1 said that with two versions installed MATLAB goes on using the old one. It may use either.
 - Nothing in `toolbox/` has changed.
