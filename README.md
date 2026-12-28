@@ -10,7 +10,7 @@ falling part, with one 5% chance of a false finding for the whole curve.
 
 *Left: the example below. Right: a curve that is really flat, with the same noise. Made by `images/makeReadmeFigure.m`.*
 
-**Status:** v2.0.2 (2026-12-23), with a **new default method**. For the old results, add `'Method', 'legacy'`, and write
+**Status:** v2.0.3 (2026-12-28), with a **new default method**. For the old results, add `'Method', 'legacy'`, and write
 `fall` for `desc`; see the CHANGELOG.
 
 ## Install
@@ -95,11 +95,19 @@ Of the default method:
 - **The 5% is approximate.** The cut-off comes from 5000 simulated curves. For 95% of such sets the true rate at `Alpha`
   0.05 lies between 0.044 and 0.056 (`validation/cutOffAccuracy.m`).
 - **The noise is taken as normal.** The cut-off is simulated with normal noise. With heavy-tailed noise, short stretches
-  give large slopes more often (Hall & Heckman, 2000, p. 32). With t noise of 5 degrees of freedom and a normal-noise
-  cut-off, they found the error rate close to `Alpha` only once the shortest stretch had 10 to 15 points or more
-  (p. 27). Averaging draws helps: with skewed noise averaged over 20 draws, false findings stayed near `Alpha` on flat
-  curves (5.2% at 25 points, 2.2% at 50; `validation/multiscaleErrorsAndRecovery.m`). Take care when y is a single value
-  or the mean of a few draws. The checks in `validation/` do not cover symmetric heavy tails.
+  give large slopes more often (Hall & Heckman, 2000, p. 32). What that does depends on how you give the noise.
+  On flat curves of 25 or 50 points, with t noise (5 or 3 degrees of freedom) or skewed noise, something was found on:
+
+  | y at each point | noise given as | curves with a false finding |
+  |---|---|---|
+  | mean of 3 to 20 draws | the draws, `YReplicates` | 0.5 to 5% |
+  | mean of 20 draws | its exact standard error, `SigmaY` | 3 to 10% |
+  | mean of 3 or 5 draws | its exact standard error, `SigmaY` | 4 to 13% |
+  | a single value | its exact SD, `SigmaY` | 7 to 16% |
+
+  The highest rates in the last three rows are with 3 degrees of freedom. **So give the draws if you have them,** and take
+  care with single values. When 3 or 5 draws were given as `YReplicates`, the rate was only 0.5 to 3.5%, so real
+  rises and falls may be missed; that was not measured (`validation/heavyTails.m`: 1000 curves per case, three seeds).
 - **A trend with the opposite inside it is left out,** without a message, and the one inside is kept.
 - **The noise must be independent from one x to the next.** If each row of `YReplicates` is one participant, whose
   values drift along x, false findings are common. A warning is given when neighbouring values are clearly correlated,

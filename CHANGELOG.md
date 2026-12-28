@@ -2,11 +2,16 @@
 
 `monotonicity` follows semantic versioning.
 
-## Unreleased
+## v2.0.3 -- 2026-12-28
 
-- Documentation only: credit Dümbgen & Spokoiny (2001) for the stretch-length allowance and the joint statement, and
-  Hall & Heckman (2000) for the simulated cut-off; add page numbers; say which part of the error argument is our own;
-  and warn that heavy-tailed noise breaks the 5%. Nothing in the code has changed.
+Documentation and a new check. The code has not changed, so results are the same as with v2.0.0 to v2.0.2.
+
+- Corrected: Dümbgen & Spokoiny (2001) are now credited for the stretch-length allowance and the joint statement, and
+  Hall & Heckman (2000) for the simulated cut-off. Page numbers are given, and
+  `doc/HowTheMultiscaleMethodWorks.m` says which part of the error argument is our own.
+- New warning, with measured rates: with heavy-tailed noise given as `SigmaY`, false findings can be more common than
+  `Alpha`: on 7 to 16% of flat curves of single values. With the draws given as `YReplicates` they came on at most 5%.
+  The check is `validation/heavyTails.m`.
 
 ## v2.0.2 -- 2026-12-23
 

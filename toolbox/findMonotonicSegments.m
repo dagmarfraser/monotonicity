@@ -90,11 +90,11 @@ function segments = findMonotonicSegments(x, y, options)
 %     that does not hold and false findings are common. A warning is given when
 %     neighbouring values in the rows are clearly correlated, but with few rows or
 %     few points it can miss this (validation/fewDraws.m). No warning is not proof.
-%   - With heavy-tailed noise, short stretches can pass more often than Alpha
-%     allows, because the cut-off is simulated with normal noise (Hall & Heckman
-%     2000, pp. 27 and 32). Averaging many draws makes y close to normal; take
-%     care with single values or the mean of a few draws. See
-%     doc/HowTheMultiscaleMethodWorks.
+%   - With heavy-tailed noise given as SigmaY, short stretches can pass more often
+%     than Alpha allows, because the cut-off is simulated with normal noise (Hall &
+%     Heckman 2000, pp. 27 and 32). In validation/heavyTails.m false findings came
+%     on 7 to 16% of flat curves of single values, and on at most 5% when 3 to 20
+%     draws were given as YReplicates. See doc/HowTheMultiscaleMethodWorks.
 %   - Time grows with the square of the number of points.
 %
 % LIMITATIONS OF THE LEGACY METHOD

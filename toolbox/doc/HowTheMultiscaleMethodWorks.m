@@ -140,11 +140,24 @@ legend('Location', 'best')
 % than normal noise predicts (Hall & Heckman 2000, p. 32). With t noise of 5
 % degrees of freedom and a cut-off simulated with normal noise, they found the
 % error rate close to Alpha only once the shortest stretch had 10 to 15 points or
-% more (p. 27, Fig. 2). Averaging draws brings y close to normal: with skewed
-% noise averaged over 20 draws, false findings stayed near Alpha on flat curves
-% (5.2% at 25 points, 2.2% at 50; validation/multiscaleErrorsAndRecovery.m). The
-% risk is with single values or the mean of a few draws. The checks in
-% validation/ do not cover symmetric heavy tails.
+% more (p. 27, Fig. 2).
+%
+% What that does here depends on how the noise is given. validation/heavyTails.m
+% uses flat curves of 25 or 50 points, with t noise (5 or 3 degrees of freedom)
+% or skewed noise. Something was found on
+%
+% * 0.5 to 5% of curves when y was the mean of 3 to 20 draws and the draws were
+%   given as YReplicates;
+% * 3 to 10% when y was the mean of 20 draws and its exact standard error was
+%   given as SigmaY;
+% * 4 to 13% when y was the mean of 3 or 5 draws and its exact standard error was
+%   given as SigmaY;
+% * 7 to 16% when y was a single value and its exact SD was given as SigmaY.
+%
+% The highest rates in the last three are with 3 degrees of freedom. So give the
+% draws if you have them, and take care with single values. When 3 or 5
+% draws were given as YReplicates, the rate was only 0.5 to 3.5%, so real rises
+% and falls may be missed; that was not measured.
 
 %% Published relatives
 % * *SiZer* (Chaudhuri & Marron 1999; R package SiZer) asks the same question of
