@@ -20,21 +20,25 @@ ylabel('y')
 % A straight line is fitted by least squares to every stretch of two points or
 % more, and its slope is divided by its standard error. The result, z, is
 % comparable between stretches of any length: with no trend it has mean 0 and
-% SD 1. This is the statistic of Hall & Heckman (2000), here with a noise SD
-% that may differ from point to point.
+% SD 1. This is the statistic of Hall & Heckman (2000, p. 23), here with a noise
+% SD that may differ from point to point. Hall & Heckman sketch a version for
+% uneven noise (p. 25) but give results only for even noise.
 
 %% Step 2: an allowance for short stretches
 % There are many separate short stretches and few long ones, so by chance alone
 % the largest z among short stretches is larger. An allowance of
-% sqrt(2*log(n/k)) is taken off for a stretch of k out of n points. Khismatullina
-% & Vogt (2020) use it, after Duembgen & Spokoiny (2001), and show that it makes
-% broad trends easier to detect at almost no cost for narrow ones.
+% sqrt(2*log(n/k)) is taken off for a stretch of k out of n points. This is the
+% correction of Duembgen & Spokoiny (2001, pp. 128-129): it is about the size of
+% the largest of n/k independent standard normal values. Khismatullina & Vogt
+% (2020, p. 10) use it too, and their simulations show that it makes broad trends
+% easier to detect at a small cost for narrow ones (pp. 26-27).
 
 %% Step 3: one cut-off for all stretches together
 % 5000 flat curves are simulated with the same noise, and go through steps 1 and
 % 2. The largest value on each is noted. The cut-off is exceeded by 5% of these
 % largest values (Alpha = 0.05). So on a flat curve the chance that any stretch
-% at all passes, in either direction, is 5%.
+% at all passes, in either direction, is 5%. Hall & Heckman (2000, p. 24) set
+% their cut-off in the same way, from simulated flat curves with normal noise.
 %
 % It also holds when the curve is not flat. Along a stretch where the true curve
 % never rises, the expected slope is zero or negative, which makes a false rise
@@ -42,10 +46,13 @@ ylabel('y')
 % of about 95%, every stretch that passes as rising contains a real rise, and
 % every stretch that passes as falling contains a real fall.
 %
-% This argument is our own for curves with few points and for noise that differs
-% from point to point. Khismatullina & Vogt (2020) prove their statement only for
-% long series, and both papers take the noise to be equally large at every point.
-% Ours rests on the reasoning above and on simulated curves
+% This argument is published. Duembgen & Spokoiny (2001, p. 133) make the joint
+% statement for Gaussian noise. Hall & Heckman (2000, p. 31) show that a flat
+% curve is the worst case, for any number of points. Khismatullina & Vogt (2020,
+% pp. 13-14) prove it for long time series. All three give results only for noise
+% that is equally large at every point. Our own part is noise that differs from
+% point to point, or that is estimated at each point from a few draws. That part
+% rests on the reasoning above and on simulated curves
 % (validation/multiscaleErrorsAndRecovery.m).
 %
 % The 5% is approximate, because the cut-off comes from 5000 simulated curves and
@@ -127,6 +134,17 @@ legend('Location', 'best')
 % warning when it sees this, but with few rows or few points it can miss it.
 % validation/multiscaleErrorsAndRecovery.m and validation/fewDraws.m measure how
 % large the effect is and how often the warning comes.
+%
+% The cut-off is simulated with normal noise. Stretches go down to two points,
+% and with heavy-tailed noise the largest z on such short stretches is larger
+% than normal noise predicts (Hall & Heckman 2000, p. 32). With t noise of 5
+% degrees of freedom and a cut-off simulated with normal noise, they found the
+% error rate close to Alpha only once the shortest stretch had 10 to 15 points or
+% more (p. 27, Fig. 2). Averaging draws brings y close to normal: with skewed
+% noise averaged over 20 draws, false findings stayed near Alpha on flat curves
+% (5.2% at 25 points, 2.2% at 50; validation/multiscaleErrorsAndRecovery.m). The
+% risk is with single values or the mean of a few draws. The checks in
+% validation/ do not cover symmetric heavy tails.
 
 %% Published relatives
 % * *SiZer* (Chaudhuri & Marron 1999; R package SiZer) asks the same question of
@@ -150,6 +168,9 @@ legend('Location', 'best')
 % * Chaudhuri, P., & Marron, J. S. (1999). SiZer for exploration of structures in
 %   curves. Journal of the American Statistical Association, 94(447), 807-823.
 %   https://doi.org/10.1080/01621459.1999.10474186
+% * Duembgen, L., & Spokoiny, V. G. (2001). Multiscale testing of qualitative
+%   hypotheses. The Annals of Statistics, 29(1), 124-152.
+%   https://doi.org/10.1214/aos/996986504
 % * Ghosal, S., Sen, A., & van der Vaart, A. W. (2000). Testing monotonicity of
 %   regression. The Annals of Statistics, 28(4), 1054-1082.
 % * Hall, P., & Heckman, N. E. (2000). Testing for monotonicity of a regression

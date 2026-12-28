@@ -76,8 +76,9 @@ Each rise and each fall has its points (`x`, `y`, `n`), its slope (`meanSlope`),
 
 With a probability of about 95%, every stretch the default method reports as rising contains a real rise, and every
 stretch it reports as falling contains a real fall. `doc/HowTheMultiscaleMethodWorks.m` explains it step by step, says
-where each step comes from (Hall & Heckman, 2000; Khismatullina & Vogt, 2020), and which parts are our own: joining
-stretches into segments, letting neighbours meet at the turn, and noise that differs from point to point.
+where each step comes from (Hall & Heckman, 2000; Dümbgen & Spokoiny, 2001; Khismatullina & Vogt, 2020), and which
+parts are our own: joining stretches into segments, letting neighbours meet at the turn, and noise that differs from
+point to point.
 
 ## Limitations
 
@@ -93,6 +94,12 @@ Of the default method:
 - **Nothing found means not shown, not flat.**
 - **The 5% is approximate.** The cut-off comes from 5000 simulated curves. For 95% of such sets the true rate at `Alpha`
   0.05 lies between 0.044 and 0.056 (`validation/cutOffAccuracy.m`).
+- **The noise is taken as normal.** The cut-off is simulated with normal noise. With heavy-tailed noise, short stretches
+  give large slopes more often (Hall & Heckman, 2000, p. 32). With t noise of 5 degrees of freedom and a normal-noise
+  cut-off, they found the error rate close to `Alpha` only once the shortest stretch had 10 to 15 points or more
+  (p. 27). Averaging draws helps: with skewed noise averaged over 20 draws, false findings stayed near `Alpha` on flat
+  curves (5.2% at 25 points, 2.2% at 50; `validation/multiscaleErrorsAndRecovery.m`). Take care when y is a single value
+  or the mean of a few draws. The checks in `validation/` do not cover symmetric heavy tails.
 - **A trend with the opposite inside it is left out,** without a message, and the one inside is kept.
 - **The noise must be independent from one x to the next.** If each row of `YReplicates` is one participant, whose
   values drift along x, false findings are common. A warning is given when neighbouring values are clearly correlated,
@@ -237,6 +244,9 @@ a short example if you can. Pull requests are welcome too; please add a test. To
 - Chaudhuri, P., & Marron, J. S. (1999). SiZer for exploration of structures
   in curves. Journal of the American Statistical Association, 94(447),
   807-823. https://doi.org/10.1080/01621459.1999.10474186
+- Dümbgen, L., & Spokoiny, V. G. (2001). Multiscale testing of qualitative
+  hypotheses. The Annals of Statistics, 29(1), 124-152.
+  https://doi.org/10.1214/aos/996986504
 - Khismatullina, M., & Vogt, M. (2020). Multiscale inference and long-run
   variance estimation in non-parametric regression with time series errors.
   Journal of the Royal Statistical Society: Series B, 82(1), 5-37.

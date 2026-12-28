@@ -2,6 +2,12 @@
 
 `monotonicity` follows semantic versioning.
 
+## Unreleased
+
+- Documentation only: credit Dümbgen & Spokoiny (2001) for the stretch-length allowance and the joint statement, and
+  Hall & Heckman (2000) for the simulated cut-off; add page numbers; say which part of the error argument is our own;
+  and warn that heavy-tailed noise breaks the 5%. Nothing in the code has changed.
+
 ## v2.0.2 -- 2026-12-23
 
 - New `installRelease.m`, attached to the release beside the toolbox file. It lists the earlier versions it finds,

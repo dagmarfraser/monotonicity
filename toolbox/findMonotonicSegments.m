@@ -90,6 +90,11 @@ function segments = findMonotonicSegments(x, y, options)
 %     that does not hold and false findings are common. A warning is given when
 %     neighbouring values in the rows are clearly correlated, but with few rows or
 %     few points it can miss this (validation/fewDraws.m). No warning is not proof.
+%   - With heavy-tailed noise, short stretches can pass more often than Alpha
+%     allows, because the cut-off is simulated with normal noise (Hall & Heckman
+%     2000, pp. 27 and 32). Averaging many draws makes y close to normal; take
+%     care with single values or the mean of a few draws. See
+%     doc/HowTheMultiscaleMethodWorks.
 %   - Time grows with the square of the number of points.
 %
 % LIMITATIONS OF THE LEGACY METHOD
@@ -111,11 +116,12 @@ function segments = findMonotonicSegments(x, y, options)
 %   fprintf('%d rising, %d falling\n', numel(segments.rise), numel(segments.fall));
 %
 % SOURCES
-%   Slopes over every stretch, scaled by the noise: Hall & Heckman (2000), Annals
-%   of Statistics 28(1), 20-39. Allowance for stretch length, simulated cut-off,
-%   and reporting the shortest stretches with a joint confidence statement:
-%   Khismatullina & Vogt (2020), JRSS B 82(1), 5-37. How the two are combined here
-%   is set out in doc/HowTheMultiscaleMethodWorks.
+%   Slopes over every stretch, scaled by the noise, and a cut-off simulated from
+%   flat curves: Hall & Heckman (2000), Annals of Statistics 28(1), 20-39.
+%   Allowance for stretch length and the joint confidence statement: Duembgen &
+%   Spokoiny (2001), Annals of Statistics 29(1), 124-152. Reporting the shortest
+%   stretches: Khismatullina & Vogt (2020), JRSS B 82(1), 5-37. How these are
+%   combined here is set out in doc/HowTheMultiscaleMethodWorks.
 %
 % See also: README.md, doc/GettingStarted, doc/HowTheMultiscaleMethodWorks.
 %
