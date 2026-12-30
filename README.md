@@ -167,12 +167,14 @@ is a trend and can contain small reversals (see Limitations). Neither toolbox ne
 each of 16 conditions, and three master seeds) to this toolbox and to the R packages SiZer 0.1-8 and MSinference 0.2.1:
 
 - On a flat curve this method found something in 4.5 to 6.0% of cases, as intended at `Alpha` 0.05, and MSinference in
-  2.5 to 4.0%. SiZer showed something somewhere on its map in 43 to 62%; its error rate is for one amount of smoothing,
-  not for the whole map. The legacy method found something in 0 to 26%, depending on the noise and the number of points.
+  2.5 to 4.0%. SiZer showed something somewhere on its map in 43 to 62%; this R package works out its error rate for one
+  amount of smoothing at a time. The 1999 paper also gives a slower version for the whole map (p. 813), which the package
+  does not have, so it is not tested here. The legacy method found something in 0 to 26%, depending on the noise and the
+  number of points.
 - On a line, a peak and a wave, this method and MSinference found the right rises and falls on every curve in 11 of the
-  12 conditions, and on 94% and 91% in the last (the noisier wave with 50 points). SiZer was right on 99.5% or more if you
-  pick its best amount of smoothing, which on real data you have to choose without knowing. The legacy method was right on
-  0 to 84%.
+  12 conditions, and on 94% and 91% in the last (the noisier wave with 50 points). SiZer was right on 99.5% or more at
+  its best amount of smoothing. It is meant for looking at all of them together, and on real data you would not know which
+  one is best. The legacy method was right on 0 to 84%.
 
 SiZer worked out the noise from the curve; the others were given its true SD.
 
@@ -235,8 +237,9 @@ It is not the first tool to do so. Up to v1.0.2 this page said that we had found
 (Chaudhuri & Marron, 1999) has mapped significant rises and falls since 1999, and the R packages
 [`SiZer`](https://cran.r-project.org/package=SiZer) and
 [`MSinference`](https://cran.r-project.org/package=MSinference) (Khismatullina & Vogt, 2020) are both on CRAN. This
-toolbox uses the same published ideas and adds practical things: MATLAB, repeated draws at each point as input, uneven
-spacing and noise, and segments as output.
+toolbox uses the same published ideas and adds practical things: MATLAB, repeated draws at each point as input, and a
+list of rising and falling segments as output. Like SiZer, and unlike MSinference, it also takes unevenly spaced points
+and noise that changes along the curve.
 
 ## Help and contributing
 

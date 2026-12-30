@@ -162,8 +162,10 @@ legend('Location', 'best')
 %% Published relatives
 % * *SiZer* (Chaudhuri & Marron 1999; R package SiZer) asks the same question of
 %   a smoothed curve, one amount of smoothing at a time, and draws the answers as
-%   a map. It is meant for exploring. The error rate is for one row of the map,
-%   not for all of it, and the user reads off the segments.
+%   a map. It is meant mostly for exploring (p. 820), and the user reads off the
+%   segments. In the R package the error rate is for one row of the map. The
+%   paper also has a slower bootstrap version for the whole map, which it calls
+%   its only rigorous test, and generally somewhat conservative (p. 813).
 % * *MSinference* (Khismatullina & Vogt 2020; R package) is the closest. It is
 %   made for one long time series with evenly spaced points and correlated
 %   errors, uses weighted slopes, and returns intervals rather than segments.
@@ -173,7 +175,8 @@ legend('Location', 'best')
 %   Sen & van der Vaart 2000) ask whether the whole curve is monotonic.
 %
 % What this toolbox adds is practical: MATLAB, repeated draws at each point as
-% input, uneven spacing and noise, and segments as output.
+% input, and segments as output. Like SiZer, and unlike MSinference, it takes
+% uneven spacing and uneven noise.
 
 %% References
 % * Bowman, A. W., Jones, M. C., & Gijbels, I. (1998). Testing monotonicity of

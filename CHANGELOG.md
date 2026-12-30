@@ -2,6 +2,15 @@
 
 `monotonicity` follows semantic versioning.
 
+## Unreleased
+
+Documentation only. The code has not changed.
+
+- Corrected, after reading Chaudhuri & Marron (1999) in full: SiZer's error rate is for one amount of smoothing in the R
+  package that we tested, but the paper also has a version for the whole map. The README and
+  `doc/HowTheMultiscaleMethodWorks.m` said only the first.
+- Corrected: uneven spacing and uneven noise are not something this toolbox adds to SiZer, which takes both.
+
 ## v2.0.3 -- 2026-12-28
 
 Documentation and a new check. The code has not changed, so results are the same as with v2.0.0 to v2.0.2.

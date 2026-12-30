@@ -9,8 +9,9 @@ function compareWithSiZerAndMSinference(options)
 %   "Untrue" is the share of curves with at least one untrue finding: an increase reported
 %   where the true curve has none, or the reverse. At the 0.05 level used throughout, it
 %   should be at most 0.05 for multiscale and MSinference, which control it for the whole
-%   curve. SiZer controls it for one bandwidth at a time, and its statements are about the
-%   smoothed curve, so its share is given for the flat line only: any finding, at any bandwidth.
+%   curve. The R package SiZer controls it for one bandwidth at a time (the paper also has a
+%   version for all bandwidths together, p. 813), and its statements are about the smoothed
+%   curve, so its share is given for the flat line only: any finding, at any bandwidth.
 %
 %   "Right" is the share of curves for which the directions found, from left to right, are the
 %   true ones, for example rise, fall, rise. SiZer gives one answer per bandwidth, and is
